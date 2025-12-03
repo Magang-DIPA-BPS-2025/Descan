@@ -414,7 +414,7 @@ body {
 }
 
 .apb-desa {
-    padding: 80px 20px;
+    padding: 60px 20px; /* Dikurangi dari 80px */
     background: #f8fafc;
 }
 
@@ -496,16 +496,19 @@ body {
 
 
 .apb-btn {
-    display:inline-block;
-    text-decoration:none;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px; 
+    text-decoration: none;
     background: #2E7D32; 
     color: #ffffff; 
-    padding:12px 22px;
-    border-radius:8px;
-    font-weight:600;
+    padding: 12px 22px;
+    border-radius: 8px;
+    font-weight: 600;
     transition: 0.3s;
-    border: 2px solid #2E7D32; 
+    border: 2px solid #2E7D32;
 }
+
 
 .apb-btn:hover {
     background: #2E7D32; 
@@ -532,7 +535,7 @@ body {
 
 .jadwal-sholat-section {
     background: #f8fafc;
-    padding: 80px 20px;
+    padding: 60px 20px; /* Dikurangi dari 80px */
 }
 
 .jadwal-sholat-container {
@@ -873,7 +876,7 @@ body {
 
 .berita-section {
     background: #f9fafb;
-    padding: 80px 0;
+    padding: 40px 0; /* Dikurangi dari 80px */
 }
 
 .container-main { 
@@ -883,8 +886,8 @@ body {
 }
 
 .gallery-header {
-    margin-bottom: 2rem;
-    margin-top: -1rem;
+    margin-bottom: 1.5rem; /* Dikurangi dari 2rem */
+    margin-top: 0.5rem; /* Dikurangi dari -1rem */
 }
 
 .gallery-title {
@@ -908,7 +911,7 @@ body {
   grid-template-columns: repeat(3, 1fr);
   gap: 20px;
   align-items: stretch;
-  margin-bottom: 3rem;
+  margin-bottom: 2rem; /* Dikurangi dari 3rem */
 }
 
 .berita-card {
@@ -984,7 +987,7 @@ body {
 
 .agenda-section {
     background: #f9fafb;
-    padding: 80px 0;
+    padding: 40px 0; /* Dikurangi dari 80px */
 }
 
 .agenda-grid {
@@ -992,7 +995,7 @@ body {
   grid-template-columns: repeat(3, 1fr);
   gap: 20px;
   align-items: stretch;
-  margin-bottom: 3rem;
+  margin-bottom: 2rem; /* Dikurangi dari 3rem */
 }
 
 .agenda-card {
@@ -1068,12 +1071,12 @@ body {
 
 .umkm-section {
     background: #f9fafb;
-    padding: 80px 0;
+    padding: 40px 0; /* Dikurangi dari 80px */
 }
 
 .galeri-section {
     background: #f9fafb;
-    padding: 80px 0;
+    padding: 40px 0; /* Dikurangi dari 80px */
 }
 
 .uniform-grid-container {
@@ -1087,7 +1090,7 @@ body {
     grid-template-columns: repeat(3, 1fr);
     gap: 20px;
     align-items: stretch;
-    margin-bottom: 3rem;
+    margin-bottom: 2rem; /* Dikurangi dari 3rem */
 }
 
 .uniform-card {
@@ -1450,6 +1453,26 @@ body {
   .gallery-header p {
     font-size: 1rem;
   }
+  
+  /* Perbaikan jarak untuk mobile */
+  .berita-section,
+  .agenda-section,
+  .umkm-section,
+  .galeri-section {
+    padding: 30px 0; /* Dikurangi untuk mobile */
+  }
+  
+  .apb-desa {
+    padding: 40px 20px; /* Dikurangi untuk mobile */
+  }
+  
+  .jadwal-sholat-section {
+    padding: 40px 20px; /* Dikurangi untuk mobile */
+  }
+  
+  .profil {
+    padding: 40px 20px; /* Dikurangi untuk mobile */
+  }
 }
 
 @media (max-width: 576px) {
@@ -1470,6 +1493,25 @@ body {
   .btn-view-all {
     padding: 12px 25px;
     font-size: 14px;
+  }
+  
+  /* Perbaikan jarak lebih kecil untuk mobile */
+  .berita-section,
+  .agenda-section,
+  .umkm-section,
+  .galeri-section {
+    padding: 25px 0;
+  }
+  
+  .gallery-header {
+    margin-bottom: 1rem;
+    margin-top: 0.25rem;
+  }
+  
+  .berita-grid,
+  .agenda-grid,
+  .uniform-grid {
+    margin-bottom: 1.5rem;
   }
 }
 
@@ -1641,7 +1683,7 @@ body {
     }
 
     .profil {
-        padding: 50px 20px;
+        padding: 40px 20px;
         text-align: left;
     }
 
@@ -1664,7 +1706,7 @@ body {
     }
 
     .apb-desa {
-        padding: 50px 20px;
+        padding: 40px 20px;
     }
 
     .apb-container {
@@ -1713,11 +1755,11 @@ body {
     .agenda-section,
     .umkm-section,
     .galeri-section {
-        padding: 50px 0;
+        padding: 30px 0;
     }
 
     .jadwal-sholat-section {
-        padding: 50px 20px;
+        padding: 40px 20px;
     }
 
     .jadwal-item {
@@ -1865,7 +1907,7 @@ body {
     }
 
     .profil {
-        padding: 40px 15px;
+        padding: 30px 15px;
         gap: 25px;
     }
 
@@ -1875,7 +1917,7 @@ body {
     }
 
     .apb-desa {
-        padding: 40px 15px;
+        padding: 30px 15px;
     }
 
     .apb-container {
@@ -1914,7 +1956,7 @@ body {
     }
 
     .jadwal-sholat-section {
-        padding: 40px 15px;
+        padding: 30px 15px;
     }
 
     .jadwal-sholat-card {
@@ -1962,7 +2004,7 @@ body {
     .agenda-section,
     .umkm-section,
     .galeri-section {
-        padding: 40px 0;
+        padding: 25px 0;
     }
 
     .uniform-card-img {
@@ -1970,7 +2012,7 @@ body {
     }
 
     .btn-view-all-container {
-        margin-top: 35px;
+        margin-top: 25px;
     }
 
     .search-results {
@@ -2124,6 +2166,7 @@ img {
 </style>
 @endpush
 
+<!-- Kode HTML tetap sama seperti sebelumnya -->
 <div class="hero-section">
     <div class="hero-content">
         <h2 class="typing-text">Selamat Datang di Website Resmi</h2>
@@ -2284,8 +2327,8 @@ if (!isset($stats)) {
             <img src="{{ asset('landing/images/slider-main/apbd.png') }}" alt="APBD Desa" onclick="openModal('{{ asset('landing/images/slider-main/apbd.png') }}')">
         </div>
         <div class="apb-info">
-            <h2>APB DESA {{ $apbd->tahun ?? date('Y') }}</h2>
-            <p>Akses cepat dan transparan terhadap APB Desa serta proyek pembangunan</p>
+            <h2>APBD DESA {{ $apbd->tahun ?? date('Y') }}</h2>
+            <p>Akses cepat dan transparan terhadap APBD Desa serta proyek pembangunan</p>
             
             @if($apbd)
                 <div class="apb-card pendapatan">
@@ -2321,14 +2364,14 @@ if (!isset($stats)) {
                     <h3>Rp4.888.222.678</h3>
                 </div>
                 <div style="text-align: center; color: #666; margin-top: 15px;">
-                    <small><i class="fas fa-info-circle"></i> Data APB Desa {{ date('Y') }}</small>
+                    <small><i class="fas fa-info-circle"></i> Data APBD Desa {{ date('Y') }}</small>
                 </div>
             @endif
             
             
-            <a href="{{ url('/apbd') }}" class="apb-btn" style="margin-top: 20px;">
-                <i class="fa fa-file-alt"></i> LIHAT DATA LEBIH LENGKAP
-            </a>
+        <a href="{{ url('/apbd') }}" class="apb-btn lihat-btn">
+        <i class="fa fa-file-alt"></i> LIHAT DATA LEBIH LENGKAP
+        </a>
         </div>
     </div>
 </div>

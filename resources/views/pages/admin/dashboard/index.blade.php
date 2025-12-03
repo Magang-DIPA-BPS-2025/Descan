@@ -107,41 +107,60 @@
         font-size: 1.25rem;
     }
 
+    /* Chart Container Responsif */
+    .chart-wrapper {
+        position: relative;
+        width: 100%;
+        overflow: hidden;
+    }
+    
     .chart-container {
         position: relative;
-        height: 320px;
         width: 100%;
-        padding: 15px;
+        min-height: 250px;
+        padding: 10px;
         background: linear-gradient(145deg, #ffffff, #f8f9fa);
         border-radius: 12px;
+    }
+    
+    /* Pastikan canvas chart responsif */
+    #populationChart {
+        width: 100% !important;
+        height: auto !important;
+        max-height: 280px;
+        display: block;
     }
     
     .chart-header {
         display: flex;
         justify-content: space-between;
-        align-items: center;
-        margin-bottom: 20px;
-        padding: 0 10px;
+        align-items: flex-start;
+        margin-bottom: 15px;
+        padding: 0 5px;
+        flex-wrap: wrap;
+        gap: 10px;
     }
     
     .chart-title {
-        font-size: 1.4rem;
+        font-size: 1.3rem;
         font-weight: 700;
         color: #2c3e50;
         margin: 0;
+        line-height: 1.3;
     }
     
     .chart-legend {
         display: flex;
-        gap: 15px;
+        gap: 10px;
         align-items: center;
+        flex-wrap: wrap;
     }
     
     .legend-item {
         display: flex;
         align-items: center;
         gap: 8px;
-        font-size: 0.9rem;
+        font-size: 0.85rem;
         color: #6c757d;
     }
     
@@ -149,6 +168,7 @@
         width: 12px;
         height: 12px;
         border-radius: 50%;
+        flex-shrink: 0;
     }
 
     .calendar-container {
@@ -323,6 +343,7 @@
         color: #6c757d;
     }
 
+    /* Responsif untuk HP */
     @media (max-width: 768px) {
         .main-content {
             padding: 15px;
@@ -333,7 +354,11 @@
         }
         
         .hero-card h2 {
-            font-size: 24px;
+            font-size: 22px;
+        }
+        
+        .hero-card p {
+            font-size: 14px;
         }
         
         .stat-card {
@@ -348,20 +373,178 @@
             font-size: 1.8rem;
         }
         
-        .table td, .table th {
-            padding: 8px 10px;
+        .stat-card h6 {
+            font-size: 13px;
+        }
+        
+        .card-body {
+            padding: 15px !important;
+        }
+        
+        .chart-container {
+            min-height: 220px;
+            padding: 8px;
         }
         
         .chart-header {
             flex-direction: column;
             align-items: flex-start;
             gap: 10px;
+            margin-bottom: 10px;
+        }
+        
+        .chart-title {
+            font-size: 1.1rem;
+        }
+        
+        .legend-item {
+            font-size: 0.8rem;
+        }
+        
+        #populationChart {
+            max-height: 220px;
+        }
+        
+        .table-responsive {
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+        }
+        
+        .table td, .table th {
+            padding: 10px 12px;
+            font-size: 0.9rem;
+            white-space: nowrap;
         }
         
         .calendar-header {
             flex-direction: column;
-            gap: 15px;
+            gap: 12px;
             text-align: center;
+        }
+        
+        .calendar-title {
+            font-size: 1.2rem;
+        }
+        
+        .calendar-container {
+            padding: 15px;
+        }
+        
+        .calendar-day {
+            height: 35px;
+            font-size: 0.9rem;
+        }
+        
+        .weekday {
+            font-size: 0.8rem;
+            padding: 6px 0;
+        }
+        
+        .section-header h1 {
+            font-size: 1.4rem;
+        }
+        
+        .quick-links .btn {
+            padding: 12px 15px;
+            font-size: 0.95rem;
+        }
+        
+        .quick-links .btn i {
+            font-size: 1.1rem;
+        }
+    }
+
+    /* Responsif untuk tablet kecil */
+    @media (max-width: 576px) {
+        .chart-container {
+            min-height: 200px;
+        }
+        
+        #populationChart {
+            max-height: 200px;
+        }
+        
+        .chart-title {
+            font-size: 1rem;
+        }
+        
+        .calendar-day {
+            height: 30px;
+            font-size: 0.85rem;
+        }
+        
+        .weekday {
+            font-size: 0.75rem;
+        }
+        
+        .calendar-nav-btn {
+            width: 32px;
+            height: 32px;
+        }
+        
+        .stat-card {
+            padding: 15px 8px;
+        }
+        
+        .stat-card i {
+            font-size: 1.8rem;
+        }
+        
+        .stat-card h3 {
+            font-size: 1.5rem;
+        }
+        
+        .hero-card h2 {
+            font-size: 20px;
+        }
+        
+        .hero-card p {
+            font-size: 13px;
+        }
+    }
+
+    /* Responsif untuk HP sangat kecil */
+    @media (max-width: 400px) {
+        .chart-container {
+            min-height: 180px;
+        }
+        
+        #populationChart {
+            max-height: 180px;
+        }
+        
+        .calendar-day {
+            height: 28px;
+            font-size: 0.8rem;
+        }
+        
+        .weekday {
+            font-size: 0.7rem;
+        }
+        
+        .legend-item {
+            font-size: 0.75rem;
+        }
+        
+        .quick-links .btn {
+            padding: 10px 12px;
+            font-size: 0.9rem;
+            gap: 8px;
+        }
+        
+        .quick-links .btn i {
+            font-size: 1rem;
+        }
+    }
+
+    /* Untuk desktop besar */
+    @media (min-width: 1200px) {
+        .chart-container {
+            min-height: 320px;
+        }
+        
+        #populationChart {
+            max-height: 300px;
         }
     }
 </style>
@@ -412,18 +595,20 @@
                 <div class="card-header border-0">
                     <h4>Statistik Penduduk</h4>
                 </div>
-                <div class="card-body p-5">
-                    <div class="chart-container">
-                        <div class="chart-header">
-                            <h3 class="chart-title">Distribusi Penduduk per Dusun</h3>
-                            <div class="chart-legend">
-                                <div class="legend-item">
-                                    <div class="legend-color" style="background: linear-gradient(135deg, #4e73df, #1cc88a);"></div>
-                                    <span>Jumlah Penduduk</span>
+                <div class="card-body p-3 p-md-4">
+                    <div class="chart-wrapper">
+                        <div class="chart-container">
+                            <div class="chart-header">
+                                <h3 class="chart-title">Distribusi Penduduk per Dusun</h3>
+                                <div class="chart-legend">
+                                    <div class="legend-item">
+                                        <div class="legend-color" style="background: linear-gradient(135deg, #4e73df, #1cc88a);"></div>
+                                        <span>Jumlah Penduduk</span>
+                                    </div>
                                 </div>
                             </div>
+                            <canvas id="populationChart"></canvas>
                         </div>
-                        <canvas id="populationChart"></canvas>
                     </div>
                 </div>
             </div>
@@ -433,7 +618,7 @@
                 <div class="card-header border-0">
                     <h4>Kalender</h4>
                 </div>
-                <div class="card-body p-3">
+                <div class="card-body p-2 p-md-3">
                     <div class="calendar-container">
                         <div class="calendar-header">
                             <h3 class="calendar-title" id="currentMonthYear">November 2023</h3>
@@ -485,7 +670,7 @@
                                     <tr>
                                         <td>{{ $item->created_at->format('d M Y') }}</td>
                                         <td>{{ $item->nama ?? '-' }}</td>
-                                        <td>{{ $item->judul ?? '-' }}</td>
+                                        <td>{{ Str::limit($item->judul ?? '-', 25) }}</td>
                                         <td>
                                             <span class="badge bg-{{ ($item->status ?? 'baru') === 'selesai' ? 'success' : 'warning' }}">
                                                 {{ ucfirst($item->status ?? 'baru') }}
@@ -513,13 +698,10 @@
                     <a href="{{ route('pengaduan.index') }}" class="btn btn-primary">
                         <i class="fas fa-exclamation-circle"></i> Kelola Pengaduan
                     </a>
-                    <a href="#" class="btn btn-success">
-                        <i class="fas fa-file-alt"></i> Kelola Surat
-                    </a>
                     <a href="{{ route('admin.berita.index') }}" class="btn btn-info">
                         <i class="fas fa-newspaper"></i> Kelola Berita
                     </a>
-                    <a href="#" class="btn btn-warning">
+                    <a href="{{ route('akun.index') }}" class="btn btn-warning">
                         <i class="fas fa-users"></i> Kelola Pengguna
                     </a>
                 </div>
@@ -534,97 +716,110 @@
 <script src="https://cdn.jsdelivr.net/npm/chart.js@2.9.4/dist/Chart.min.js"></script>
 <script>
 document.addEventListener('DOMContentLoaded', function() {
-
     const kegiatanDates = {!! json_encode($agendaDates ?? []) !!}; 
     const labelsPenduduk = {!! json_encode($labelsPenduduk ?? ['Sukamaju', 'Mihasa', 'Hannry', 'Antara']) !!};
     const dataPenduduk = {!! json_encode($dataPenduduk ?? [10, 8, 12, 9]) !!};
 
-    const ctx = document.getElementById('populationChart').getContext('2d');
-    
-    const gradient = ctx.createLinearGradient(0, 0, 0, 300);
-    gradient.addColorStop(0, 'rgba(78, 115, 223, 0.8)');
-    gradient.addColorStop(0.7, 'rgba(78, 115, 223, 0.4)');
-    gradient.addColorStop(1, 'rgba(78, 115, 223, 0.1)');
-    
-    const gradientHover = ctx.createLinearGradient(0, 0, 0, 300);
-    gradientHover.addColorStop(0, 'rgba(28, 200, 138, 0.8)');
-    gradientHover.addColorStop(0.7, 'rgba(28, 200, 138, 0.4)');
-    gradientHover.addColorStop(1, 'rgba(28, 200, 138, 0.1)');
+    function createChart() {
+        const ctx = document.getElementById('populationChart').getContext('2d');
+        
+        const gradient = ctx.createLinearGradient(0, 0, 0, 400);
+        gradient.addColorStop(0, 'rgba(78, 115, 223, 0.8)');
+        gradient.addColorStop(0.7, 'rgba(78, 115, 223, 0.4)');
+        gradient.addColorStop(1, 'rgba(78, 115, 223, 0.1)');
+        
+        const gradientHover = ctx.createLinearGradient(0, 0, 0, 400);
+        gradientHover.addColorStop(0, 'rgba(28, 200, 138, 0.8)');
+        gradientHover.addColorStop(0.7, 'rgba(28, 200, 138, 0.4)');
+        gradientHover.addColorStop(1, 'rgba(28, 200, 138, 0.1)');
 
-    new Chart(ctx, {
-        type: 'bar',
-        data: {
-            labels: labelsPenduduk,
-            datasets: [{
-                label: 'Jumlah Penduduk',
-                data: dataPenduduk,
-                backgroundColor: gradient,
-                hoverBackgroundColor: gradientHover,
-                borderRadius: 12,
-                borderWidth: 0,
-                barPercentage: 0.6,
-                categoryPercentage: 0.7
-            }]
-        },
-        options: {
-            maintainAspectRatio: false,
-            responsive: true,
-            plugins: {
-                legend: {
-                    display: false
-                },
-                tooltip: {
-                    backgroundColor: 'rgba(0, 0, 0, 0.7)',
-                    titleFont: {
-                        size: 14,
-                        weight: 'bold'
-                    },
-                    bodyFont: {
-                        size: 13
-                    },
-                    padding: 12,
-                    cornerRadius: 8,
-                    displayColors: false,
-                    callbacks: {
-                        label: function(context) {
-                            return `Jumlah Penduduk: ${context.parsed.y}`;
-                        }
-                    }
-                }
+        const isMobile = window.innerWidth <= 768;
+        const barPercentage = isMobile ? 0.5 : 0.6;
+        const categoryPercentage = isMobile ? 0.6 : 0.7;
+        const fontSize = isMobile ? 11 : 12;
+        const padding = isMobile ? 8 : 10;
+
+        window.populationChart = new Chart(ctx, {
+            type: 'bar',
+            data: {
+                labels: labelsPenduduk,
+                datasets: [{
+                    label: 'Jumlah Penduduk',
+                    data: dataPenduduk,
+                    backgroundColor: gradient,
+                    hoverBackgroundColor: gradientHover,
+                    borderRadius: 12,
+                    borderWidth: 0,
+                    barPercentage: barPercentage,
+                    categoryPercentage: categoryPercentage
+                }]
             },
-            scales: {
-                y: {
-                    beginAtZero: true,
-                    grid: {
-                        color: 'rgba(0, 0, 0, 0.05)',
-                        drawBorder: false
-                    },
-                    ticks: {
-                        font: {
-                            size: 12
-                        },
-                        padding: 10
-                    }
-                },
-                x: {
-                    grid: {
+            options: {
+                maintainAspectRatio: false,
+                responsive: true,
+                plugins: {
+                    legend: {
                         display: false
                     },
-                    ticks: {
-                        font: {
-                            size: 12,
-                            weight: '500'
+                    tooltip: {
+                        backgroundColor: 'rgba(0, 0, 0, 0.7)',
+                        titleFont: {
+                            size: isMobile ? 12 : 14,
+                            weight: 'bold'
                         },
-                        padding: 10
+                        bodyFont: {
+                            size: isMobile ? 11 : 13
+                        },
+                        padding: isMobile ? 8 : 12,
+                        cornerRadius: 8,
+                        displayColors: false,
+                        callbacks: {
+                            label: function(context) {
+                                return `Jumlah Penduduk: ${context.parsed.y}`;
+                            }
+                        }
                     }
+                },
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        grid: {
+                            color: 'rgba(0, 0, 0, 0.05)',
+                            drawBorder: false
+                        },
+                        ticks: {
+                            font: {
+                                size: fontSize
+                            },
+                            padding: padding,
+                            callback: function(value) {
+                                return value;
+                            }
+                        },
+                        suggestedMax: Math.max(...dataPenduduk) * 1.2
+                    },
+                    x: {
+                        grid: {
+                            display: false
+                        },
+                        ticks: {
+                            font: {
+                                size: fontSize,
+                                weight: '500'
+                            },
+                            padding: padding,
+                            maxRotation: isMobile ? 45 : 0,
+                            minRotation: 0
+                        }
+                    }
+                },
+                animation: {
+                    duration: 1500,
+                    easing: 'easeOutQuart'
                 }
-            },
-            animation: {
-                duration: 1500,
-                easing: 'easeOutQuart'
             }
-        }
-    });
+        });
+    }
 
     let currentDate = new Date();
     
@@ -672,6 +867,7 @@ document.addEventListener('DOMContentLoaded', function() {
         }
     }
     
+    createChart();
     renderCalendar(currentDate);
     
     document.getElementById('prevMonth').addEventListener('click', function() {
@@ -682,6 +878,17 @@ document.addEventListener('DOMContentLoaded', function() {
     document.getElementById('nextMonth').addEventListener('click', function() {
         currentDate.setMonth(currentDate.getMonth() + 1);
         renderCalendar(currentDate);
+    });
+    
+    let resizeTimeout;
+    window.addEventListener('resize', function() {
+        clearTimeout(resizeTimeout);
+        resizeTimeout = setTimeout(function() {
+            if (window.populationChart) {
+                window.populationChart.destroy();
+                createChart();
+            }
+        }, 250);
     });
 });
 </script>
