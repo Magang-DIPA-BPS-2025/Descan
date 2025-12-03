@@ -261,7 +261,6 @@ canvas {
     font-size: 16px; 
 }
 .year-badge { 
-    background: #ffffffff; 
     color: #2e7d32; 
     padding: 5px 15px; 
     border-radius: 20px; 

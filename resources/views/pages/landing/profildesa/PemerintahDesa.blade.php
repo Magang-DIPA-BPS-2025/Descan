@@ -445,6 +445,10 @@ body {
     margin-right: 10px;
 }
 
+/* =========================================== */
+/* KALENDER CONTROL (SIMPEL SEPERTI DESKTOP) */
+/* =========================================== */
+
 .calendar-control {
     background: white;
     border-radius: 10px;
@@ -466,6 +470,7 @@ body {
     color: #374151;
     cursor: pointer;
     outline: none;
+    min-width: 80px;
 }
 
 .calendar-control select:focus {
@@ -618,14 +623,46 @@ body {
         margin-top: 2rem;
     }
     
+    /* KALENDER CONTROL MOBILE - SAMA SEPERTI DESKTOP */
     .calendar-control {
-        flex-direction: column;
+        flex-direction: row !important;
         gap: 8px;
-        padding: 10px;
+        padding: 8px 12px;
+        width: auto;
+        max-width: 280px;
+        margin-left: 0;
     }
     
     .calendar-control select {
+        min-width: 70px;
+        font-size: 13px;
+        padding: 6px 8px;
+    }
+    
+    .calendar-control i {
+        font-size: 14px;
+    }
+    
+    /* Atur layout header untuk mobile */
+    .card-header .row {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 15px;
+    }
+    
+    .card-header .col-md-6 {
         width: 100%;
+    }
+    
+    .card-header .col-md-6.text-md-end {
+        display: flex;
+        justify-content: flex-start;
+        margin-top: 0;
+    }
+    
+    .card-header h3 {
+        font-size: 1.4rem;
+        margin-bottom: 0;
     }
 }
 
@@ -678,6 +715,22 @@ body {
         margin-top: 1.5rem;
     }
     
+    .calendar-control {
+        padding: 6px 10px;
+        gap: 6px;
+        max-width: 250px;
+    }
+    
+    .calendar-control select {
+        min-width: 60px;
+        font-size: 12px;
+        padding: 5px 6px;
+    }
+    
+    .calendar-control i {
+        font-size: 12px;
+    }
+    
     .image-modal .modal-dialog {
         max-width: 95%;
     }
@@ -687,6 +740,25 @@ body {
         height: 35px;
         top: 10px;
         right: 10px;
+    }
+}
+
+/* Untuk layar sangat kecil */
+@media (max-width: 400px) {
+    .calendar-control {
+        max-width: 220px;
+        gap: 4px;
+        padding: 5px 8px;
+    }
+    
+    .calendar-control select {
+        min-width: 50px;
+        font-size: 11px;
+        padding: 4px 5px;
+    }
+    
+    .calendar-control i {
+        font-size: 11px;
     }
 }
 </style>
@@ -767,7 +839,7 @@ body {
                         </h3>
                     </div>
                     <div class="col-md-6 text-md-end">
-                        <form method="GET" class="d-flex justify-content-end">
+                        <div class="d-flex justify-content-md-end">
                             <div class="calendar-control">
                                 <i class="fas fa-calendar"></i>
                                 <select name="month" onchange="this.form.submit()">
@@ -783,7 +855,7 @@ body {
                                     @endfor
                                 </select>
                             </div>
-                        </form>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -1111,4 +1183,4 @@ document.addEventListener('keydown', function(event) {
 </script>
 
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
-@endsection 
+@endsection

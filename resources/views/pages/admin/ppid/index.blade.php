@@ -117,6 +117,36 @@
         min-width: 150px;
     }
 
+    .btn-action-group {
+        display: flex;
+        gap: 8px;
+        flex-wrap: nowrap;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .btn-action-group form {
+        margin: 0;
+        padding: 0;
+        display: inline;
+    }
+
+    .btn-action-group .btn {
+        min-width: 34px;
+        height: 34px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 0;
+    }
+
+    .table th:last-child,
+    .table td:last-child {
+        width: 120px;
+        min-width: 120px;
+        text-align: center;
+    }
+
     @media (max-width: 576px) {
         .control-bar {
             flex-direction: column;
@@ -162,6 +192,16 @@
         .pagination-info {
             text-align: center;
             width: 100%;
+        }
+
+        .btn-action-group {
+            justify-content: center;
+        }
+
+        .table th:last-child,
+        .table td:last-child {
+            width: 100px;
+            min-width: 100px;
         }
     }
 </style>
@@ -252,17 +292,19 @@
                                                         <span class="text-muted">-</span>
                                                     @endif
                                                 </td>
-                                                <td class="d-flex">
-                                                    <a href="{{ route('ppid.edit', $ppid->id) }}" class="btn btn-warning btn-sm mr-2">
-                                                        <i class="fas fa-edit"></i>
-                                                    </a>
-                                                    <form action="{{ route('ppid.destroy', $ppid->id) }}" method="POST" onsubmit="return confirm('Yakin ingin menghapus data ini?')">
-                                                        @csrf
-                                                        @method('DELETE')
-                                                        <button type="submit" class="btn btn-danger btn-sm">
-                                                            <i class="fas fa-trash"></i>
-                                                        </button>
-                                                    </form>
+                                                <td>
+                                                    <div class="btn-action-group">
+                                                        <a href="{{ route('ppid.edit', $ppid->id) }}" class="btn btn-warning btn-sm" title="Edit">
+                                                            <i class="fas fa-edit"></i>
+                                                        </a>
+                                                        <form action="{{ route('ppid.destroy', $ppid->id) }}" method="POST" onsubmit="return confirm('Yakin ingin menghapus data ini?')">
+                                                            @csrf
+                                                            @method('DELETE')
+                                                            <button type="submit" class="btn btn-danger btn-sm" title="Hapus">
+                                                                <i class="fas fa-trash"></i>
+                                                            </button>
+                                                        </form>
+                                                    </div>
                                                 </td>
                                             </tr>
                                         @empty

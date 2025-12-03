@@ -16,7 +16,6 @@
             <li>Pasal 2: Hak warga negara atas informasi</li>
             <li>Pasal 3: Kewajiban badan publik menyediakan informasi</li>
             <li>Pasal 4: Prosedur permintaan informasi</li>
-            <li>... dan seterusnya</li>
         </ul>
     
         <p>Untuk dokumen lengkap, bisa <a href="{{ asset('files/UUD-PPID.pdf') }}" target="_blank">unduh di sini</a>.</p>

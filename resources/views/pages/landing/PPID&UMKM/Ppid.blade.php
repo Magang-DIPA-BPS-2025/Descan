@@ -36,28 +36,17 @@
         font-family: 'Open Sans', sans-serif;
     }
 
-    .card { 
-        background: #fff; 
-        border-radius: 14px; 
-        padding: 25px; 
-        box-shadow: 0 8px 20px rgba(0,0,0,0.06); 
-        transition: .25s; 
-        border: none;
-        margin-bottom: 25px;
-    }
-
-    .card:hover { 
-        transform: translateY(-3px); 
-        box-shadow: 0 12px 28px rgba(0,0,0,0.12); 
-    }
-
     .ppid-top {
+        background: #fff;
+        border-radius: 14px;
+        padding: 35px;
+        box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+        margin-bottom: 30px;
         display: flex;
         justify-content: space-between;
         align-items: flex-start;
         flex-wrap: wrap;
         gap: 60px;
-        margin-bottom: 40px;
     }
 
     .ppid-text {
@@ -90,38 +79,40 @@
         display: flex;
         justify-content: space-between;
         gap: 20px;
-        margin-top: 60px;
+        margin-top: 10px;
     }
 
     .ppid-icon-card {
-        background: #fff;
-        border-radius: 14px;
-        padding: 30px 20px;
-        box-shadow: 0 8px 20px rgba(0,0,0,0.06);
+        background: #f8fafc;
+        border-radius: 12px;
+        padding: 25px 20px;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.05);
         transition: all 0.3s ease;
         text-decoration: none;
         color: inherit;
         flex: 1;
         text-align: center;
-        min-width: 150px;
+        min-width: 140px;
         display: flex;
         flex-direction: column;
         align-items: center;
         justify-content: center;
+        border: 1px solid #e5e7eb;
     }
 
     .ppid-icon-card:hover {
         transform: translateY(-5px);
-        box-shadow: 0 12px 28px rgba(0,0,0,0.15);
+        box-shadow: 0 8px 20px rgba(0,0,0,0.1);
         text-decoration: none;
         color: inherit;
+        border-color: #2E7D32;
     }
 
     .ppid-icon-card img {
-        width: 70px;
-        height: 70px;
+        width: 65px;
+        height: 65px;
         object-fit: contain;
-        margin-bottom: 15px;
+        margin-bottom: 18px; /* Jarak antara icon dan teks */
     }
 
     .ppid-icon-card h5 {
@@ -158,115 +149,157 @@
         text-decoration: none;
     }
 
-    .btn-view {
-        background: linear-gradient(135deg, #2E7D32, #4CAF50);
-        color: #fff;
-        border: none;
-        padding: 10px 20px;
-        border-radius: 8px;
-        font-size: 14px;
-        cursor: pointer;
-        font-weight: 500;
-        transition: all 0.3s ease;
-        text-align: center;
-        font-family: 'Open Sans', sans-serif;
-    }
-
-    .btn-view:hover {
-        background: linear-gradient(135deg, #1B5E20, #388E3C);
-        transform: translateY(-1px);
-    }
-
-    .btn-download {
-        background: linear-gradient(135deg, #2E7D32, #4CAF50);
-        color: #ffffffff;
-        border: none;
-        padding: 10px 20px;
-        border-radius: 8px;
-        font-size: 14px;
-        cursor: pointer;
-        font-weight: 500;
-        transition: all 0.3s ease;
-        text-align: center;
-        font-family: 'Open Sans', sans-serif;
-        text-decoration: none;
-        display: inline-block;
-    }
-
-    .btn-download:hover {
-        background: #2E7D32;
-        color: #fff;
-        text-decoration: none;
-    }
-
     .ppid-content {
         font-family: 'Open Sans', sans-serif;
         line-height: 1.6;
         color: #333;
     }
 
-    .ppid-section-title {
+    .informasi-container {
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+        margin-top: 10px;
+    }
+
+    .informasi-card {
+        background: #fff;
+        border-radius: 14px;
+        padding: 30px;
+        box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+        transition: all 0.3s ease;
+        border: 1px solid #e5e7eb;
+        width: 100%;
+        position: relative;
+        min-height: 200px;
+    }
+
+    .informasi-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 12px 28px rgba(0,0,0,0.15);
+        border-color: #2E7D32;
+    }
+
+    .informasi-title {
         color: #2E7D32;
         font-weight: 600;
-        margin-bottom: 10px;
+        margin-bottom: 15px;
         font-size: 1.3rem;
         font-family: 'Poppins', sans-serif;
+        line-height: 1.4;
     }
 
-    .ppid-item {
-        background: #fff;
-        border-radius: 12px;
-        padding: 25px;
-        margin-bottom: 20px;
-        box-shadow: 0 4px 15px rgba(0,0,0,0.08);
-        transition: all 0.3s ease;
-        border-left: 4px solid #2E7D32;
-    }
-
-    .ppid-item:hover {
-        transform: translateY(-3px);
-        box-shadow: 0 8px 25px rgba(0,0,0,0.12);
-    }
-
-    .ppid-item-title {
-        color: #2E7D32;
-        font-weight: 600;
-        margin-bottom: 10px;
-        font-size: 1.1rem;
-        font-family: 'Poppins', sans-serif;
-    }
-
-    .ppid-item-desc {
+    .informasi-desc {
         color: #666;
-        margin-bottom: 15px;
+        margin-bottom: 40px;
         font-family: 'Open Sans', sans-serif;
-        line-height: 1.5;
+        line-height: 1.6;
+        font-size: 1rem;
+        padding-right: 200px; /* Ruang untuk tombol di kanan */
     }
 
-    .ppid-item-date {
+    .informasi-bottom {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        position: absolute;
+        bottom: 30px;
+        left: 30px;
+        right: 30px;
+    }
+
+    .informasi-date {
         color: #888;
-        font-size: 0.9rem;
+        font-size: 0.95rem;
         font-family: 'Open Sans', sans-serif;
         display: flex;
         align-items: center;
-        margin-bottom: 15px;
+        gap: 8px;
     }
 
-    .ppid-actions {
+    .informasi-actions {
         display: flex;
         gap: 10px;
-        justify-content: flex-end;
-        margin-top: 15px;
+        align-items: center;
+    }
+
+    .btn-view {
+        background: #f8fafc;
+        color: #2E7D32;
+        border: 1px solid #2E7D32;
+        padding: 8px 16px;
+        border-radius: 6px;
+        font-size: 13px;
+        cursor: pointer;
+        font-weight: 500;
+        transition: all 0.3s ease;
+        text-align: center;
+        font-family: 'Open Sans', sans-serif;
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+        white-space: nowrap;
+    }
+
+    .btn-view:hover {
+        background: #2E7D32;
+        color: #fff;
+        border-color: #2E7D32;
+        text-decoration: none;
+        transform: translateY(-2px);
+        box-shadow: 0 4px 8px rgba(46, 125, 50, 0.2);
+    }
+
+    .btn-download {
+        background: linear-gradient(135deg, #2E7D32, #4CAF50);
+        color: #fff;
+        border: none;
+        padding: 8px 16px;
+        border-radius: 6px;
+        font-size: 13px;
+        cursor: pointer;
+        font-weight: 500;
+        transition: all 0.3s ease;
+        text-align: center;
+        font-family: 'Open Sans', sans-serif;
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+        white-space: nowrap;
+    }
+
+    .btn-download:hover {
+        background: linear-gradient(135deg, #1B5E20, #388E3C);
+        transform: translateY(-2px);
+        box-shadow: 0 4px 8px rgba(46, 125, 50, 0.2);
+        color: #fff;
+        text-decoration: none;
+    }
+
+    .btn-view i, .btn-download i {
+        font-size: 14px;
+    }
+
+    .no-file {
+        color: #888;
+        font-size: 0.9rem;
+        font-style: italic;
     }
 
     .alert {
-        padding: 15px 20px;
-        border-radius: 8px;
-        margin-bottom: 25px;
-        border: none;
+        background: #fff;
+        border-radius: 14px;
+        padding: 25px;
+        box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+        border: 1px solid #e5e7eb;
         font-weight: 500;
         text-align: left;
         font-family: 'Open Sans', sans-serif;
+        margin-bottom: 25px;
     }
     
     .alert-info {
@@ -275,21 +308,15 @@
         border-left: 4px solid #17a2b8;
     }
 
-    .permohonan-card {
-        background: #fff;
-        border-radius: 14px;
-        padding: 40px 30px;
-        box-shadow: 0 8px 20px rgba(0,0,0,0.06);
-        transition: .25s;
-        border: none;
-        margin: 40px auto;
-        max-width: 500px;
-        text-align: center;
-    }
-
-    .permohonan-card:hover {
-        transform: translateY(-3px);
-        box-shadow: 0 12px 28px rgba(0,0,0,0.12);
+    .section-title {
+        color: #2E7D32;
+        font-weight: 600;
+        margin-bottom: 10px;
+        font-size: 1.3rem;
+        font-family: 'Poppins', sans-serif;
+        display: flex;
+        align-items: center;
+        gap: 8px;
     }
 
     .custom-modal {
@@ -439,13 +466,6 @@
         from { transform: rotate(0deg); }
         to { transform: rotate(360deg); }
     }
-    
-    @media (max-width: 1200px) {
-        .ppid-icons-container {
-            flex-wrap: wrap;
-            justify-content: center;
-        }
-    }
 
     @media (max-width: 992px) {
         .ppid-top {
@@ -466,15 +486,34 @@
             margin-top: 0;
         }
         
-        .custom-modal-content {
-            width: 95%;
-            max-width: 95%;
+        .informasi-card {
+            padding: 25px;
+            min-height: 180px;
+        }
+        
+        .informasi-desc {
+            padding-right: 0;
+            margin-bottom: 60px;
+        }
+        
+        .informasi-bottom {
+            position: static;
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .informasi-actions {
+            width: 100%;
+            justify-content: flex-start;
         }
     }
 
     @media (max-width: 768px) {
         .ppid-top {
             gap: 30px;
+            padding: 25px;
         }
         
         .ppid-text h2 {
@@ -497,27 +536,8 @@
             font-size: 2.2rem;
         }
         
-        .ppid-actions {
-            flex-direction: column;
-        }
-
-        .permohonan-card {
-            margin: 30px auto;
-            padding: 30px 20px;
-        }
-
-        .custom-modal-header {
-            padding: 15px 20px;
-        }
-
-        .file-preview-container {
-            height: 60vh;
-        }
-        
-        .custom-modal-content {
-            width: 98%;
-            max-width: 98%;
-            margin: 10px;
+        .informasi-card {
+            padding: 20px;
         }
     }
 
@@ -534,13 +554,13 @@
             padding: 15px;
         }
         
-        .ppid-item {
+        .ppid-top {
             padding: 20px;
         }
-
-        .permohonan-card {
-            padding: 25px 15px;
-            margin: 20px auto;
+        
+        .informasi-card {
+            padding: 18px;
+            min-height: 160px;
         }
 
         .ppid-icons-container {
@@ -554,27 +574,35 @@
         .ppid-icon-card img {
             width: 60px;
             height: 60px;
+            margin-bottom: 15px;
         }
 
         .ppid-icon-card h5 {
             font-size: 0.8rem;
         }
 
-        .file-preview-container {
-            height: 50vh;
+        .informasi-title {
+            font-size: 1.2rem;
         }
-        
-        .custom-modal-header {
-            padding: 12px 15px;
+
+        .informasi-desc {
+            font-size: 0.95rem;
+            margin-bottom: 50px;
         }
-        
-        .custom-modal-title {
-            font-size: 1.1rem;
+
+        .informasi-date {
+            font-size: 0.9rem;
         }
-        
+
         .btn-view, .btn-download {
-            width: 100%;
-            text-align: center;
+            padding: 7px 14px;
+            font-size: 12px;
+        }
+        
+        .informasi-bottom {
+            left: 18px;
+            right: 18px;
+            bottom: 18px;
         }
     }
 </style>
@@ -584,6 +612,7 @@
 
 <div class="container-main">
     
+    <!-- Bagian atas PPID -->
     <div class="ppid-top">
         <div class="ppid-text">
             <h2>PPID</h2>
@@ -609,53 +638,58 @@
             </a>
 
             <a href="{{ route('ppid.setiap') }}" class="ppid-icon-card">
-                <img src="{{ asset('img/setiap.png') }}" alt="Informasi Setiap Saat" onerror="this.src='data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iODAiIGhlaWdodD0iODAiIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPHBhdGggZD0iTTEyIDIyQzE3LjUyMjggMjIgMjIgMTcuNTIyOCAyIg fill='%232E7D32'/%3E%3C/svg%3E">
+                <img src="{{ asset('img/setiap.png') }}" alt="Informasi Setiap Saat" onerror="this.src='data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iODAiIGhlaWdodD0iODAiIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPHBhdGggZD0iTTEyIDIyQzE3LjUyMjggMjIgMjIgMTcuNTIyOCAyMiAxMkMyMiA2LjQ3NzE1IDE3LjUyMjggMiAxMiAyQzYuNDc3MTUgMiAyIDYuNDc3MTUgMiAxMkMyIDE3LjUyMjggNi40NzcxNSAyMiAxMiAyMloiIGZpbGw9IiMyRTdEMzIiIGZpbGwtb3BhY2l0eT0iMC4xIi8+CjxwYXRoIGQ9Ik0xNSAxMEwxMSAxNEw5IDEyIiBzdHJva2U9IiMyRTdEMzIiIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+Cjwvc3ZnPgo='">
                 <h5>INFORMASI SETIAP SAAT</h5>
             </a>
         </div>
     </div>
 
-<div class="card">
-    <div class="form-group">
-        <h5 class="ppid-section-title">
-            <i class="bi bi-info-circle me-2"></i>
-            Informasi Publik Terbaru
-        </h5>
-        <p class="ppid-content text-muted">
-            Update informasi publik resmi dari Desa Manggalung
-        </p>
-    </div>
+    <!-- Informasi Publik Terbaru -->
+    <h5 class="section-title">
+        <i class="bi bi-info-circle"></i>
+        Informasi Publik Terbaru
+    </h5>
+    <p class="ppid-content text-muted" style="margin-bottom: 20px;">
+        Update informasi publik resmi dari Desa Manggalung
+    </p>
+    
     @php
         $ppidsData = $ppids ?? collect();
     @endphp
 
     @if($ppidsData->isNotEmpty())
-        @foreach($ppidsData as $ppid)
-        <div class="ppid-item">
-            <div class="ppid-item-title">{{ $ppid->judul ?? 'Judul Tidak Tersedia' }}</div>
-            <div class="ppid-item-desc">{{ Str::limit($ppid->deskripsi ?? 'Deskripsi tidak tersedia', 200) }}</div>
-            <div class="ppid-item-date">
-                <i class="bi bi-calendar me-1"></i>
-                @if(isset($ppid->tanggal))
-                    {{ \Carbon\Carbon::parse($ppid->tanggal)->translatedFormat('l, d F Y') }}
-                @else
-                    Tanggal tidak tersedia
-                @endif
+        <div class="informasi-container">
+            @foreach($ppidsData as $ppid)
+            <div class="informasi-card">
+                <div class="informasi-title">{{ $ppid->judul ?? 'Judul Tidak Tersedia' }}</div>
+                <div class="informasi-desc">{{ Str::limit($ppid->deskripsi ?? 'Deskripsi tidak tersedia', 250) }}</div>
+                
+                <div class="informasi-bottom">
+                    <div class="informasi-date">
+                        <i class="bi bi-calendar"></i>
+                        @if(isset($ppid->tanggal))
+                            {{ \Carbon\Carbon::parse($ppid->tanggal)->translatedFormat('d F Y') }}
+                        @else
+                            Tanggal tidak tersedia
+                        @endif
+                    </div>
+                    
+                    <div class="informasi-actions">
+                        @if(!empty($ppid->file))
+                            <button class="btn-view" onclick="showFileModal('{{ asset('storage/' . $ppid->file) }}', '{{ $ppid->judul ?? 'Berkas' }}')">
+                                <i class="bi bi-eye"></i> Lihat Berkas
+                            </button>
+                            <a href="{{ asset('storage/' . $ppid->file) }}" download class="btn-download">
+                                <i class="bi bi-download"></i> Unduh
+                            </a>
+                        @else
+                            <span class="no-file">Tidak ada berkas tersedia</span>
+                        @endif
+                    </div>
+                </div>
             </div>
-            <div class="ppid-actions">
-                @if(!empty($ppid->file))
-                    <button class="btn-view" onclick="showFileModal('{{ asset('storage/' . $ppid->file) }}', '{{ $ppid->judul ?? 'Berkas' }}')">
-                        <i class="bi bi-eye me-1"></i> Lihat Berkas
-                    </button>
-                    <a href="{{ asset('storage/' . $ppid->file) }}" download class="btn-download">
-                        <i class="bi bi-download me-1"></i> Unduh
-                    </a>
-                @else
-                    <span class="text-muted ppid-content">Tidak ada berkas tersedia</span>
-                @endif
-            </div>
+            @endforeach
         </div>
-        @endforeach
     @else
         <div class="alert alert-info">
             <i class="bi bi-info-circle me-2"></i>
@@ -666,20 +700,6 @@
             @endif
         </div>
     @endif
-</div>
-
-    <div class="permohonan-card">
-        <h5 class="ppid-section-title mb-3">
-            <i class="bi bi-file-earmark-plus me-2"></i>
-            Ingin mengajukan permohonan informasi?
-        </h5>
-        <p class="ppid-content text-muted mb-4">
-            Ajukan permohonan informasi publik melalui sistem PPID Desa Manggalung
-        </p>
-        <a href="{{ route('permohonan.userStatus') }}" class="btn-primary">
-            <i class="bi bi-send me-2"></i> Ajukan Permohonan
-        </a>
-    </div>
 </div>
 
 <div id="fileModal" class="custom-modal">
