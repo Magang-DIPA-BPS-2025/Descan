@@ -6,260 +6,178 @@
 <link rel="stylesheet" href="https://cdn.datatables.net/buttons/2.4.1/css/buttons.bootstrap4.min.css">
 
 <style>
-    .action-buttons { display: flex; gap: 5px; justify-content: center; }
-    .action-buttons .btn { width: 38px; height: 38px; display: flex; align-items: center; justify-content: center; font-size: 14px; border-radius: 6px; }
+    #table-apbd tbody tr:hover { background-color: #f2f7fb; }
+
+    .action-buttons { 
+    display: flex; gap: 5px; 
+    justify-content: center; 
+    }
+    .action-buttons .btn {
+    width: 40px; 
+    height: 40px; 
+    font-size: 16px;
+    display: flex; 
+    align-items: center; 
+    justify-content: center;
+    padding: 0; 
+    border-radius: 6px; 
+    color: white;
+    transition: transform 0.2s;
+    }
+    .action-buttons .btn-warning { 
+    background-color: #FFA500; 
+    border: none; 
+    }
+    .action-buttons .btn-danger { 
+    background-color: #FF4D4F; 
+    border: none; 
+    }
+    .action-buttons .btn:hover { 
+    transform: scale(1.1); 
+    }
+
+    .pagination { 
+    justify-content: flex-end !important; 
+    }
 
     .control-bar { 
-        display: flex; 
-        flex-direction: column; 
-        gap: 15px; 
-        margin-bottom: 20px; 
-    }
-    
-    
-    .button-row { 
-        display: flex; 
-        flex-direction: column;
-        gap: 8px; 
-        width: 100%;
-        max-width: 200px;
-    }
-    
-  
-    .filter-row { 
-        display: flex; 
-        justify-content: space-between; 
-        align-items: center; 
-        gap: 15px;
-        flex-wrap: wrap;
-        width: 100%;
-    }
-    
-    .entries-control { 
-        display: flex; 
-        align-items: center; 
-        gap: 10px;
-        flex-shrink: 0;
-    }
-    
-    .search-container { 
-        position: relative; 
-        width: 300px; 
-        flex-shrink: 0;
-    }
-    
-    .search-container .form-control { 
-        padding-right: 40px; 
-        border-radius: 6px;
-    }
-    
-    .clear-search { 
-        position: absolute; 
-        right: 10px; 
-        top: 50%; 
-        transform: translateY(-50%); 
-        background: none; 
-        border: none; 
-        color: #999; 
-        cursor: pointer; 
-        display: none;
-        padding: 5px;
-    }
-
-    .btn {
-        border-radius: 6px;
-        font-weight: 500;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        gap: 6px;
-        padding: 8px 12px;
-        width: 100%;
-        text-align: center;
-        border: 1px solid transparent;
-        font-size: 14px;
-    }
-
-    .btn-primary {
-        background-color: #007bff;
-        border-color: #007bff;
-        color: white;
-    }
-
-    .btn-primary:hover {
-        background-color: #0069d9;
-        border-color: #0062cc;
-    }
-
-    .btn-success {
-        background-color: #28a745;
-        border-color: #28a745;
-        color: white;
-    }
-
-    .btn-success:hover {
-        background-color: #218838;
-        border-color: #1e7e34;
-    }
-
-    .btn-warning {
-        background-color: #ffc107;
-        border-color: #ffc107;
-        color: #212529;
-    }
-
-    .btn-danger {
-        background-color: #dc3545;
-        border-color: #dc3545;
-        color: white;
-    }
-
-    .form-control {
-        border: 1px solid #e2e8f0;
-        transition: all 0.3s ease;
-    }
-
-    .form-control:focus {
-        border-color: #667eea;
-        box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
-    }
-
-    /* Dropdown Download */
-    .download-dropdown {
-        position: relative;
-        width: 100%;
-    }
-
-    .download-dropdown .btn {
-        width: 100%;
-        justify-content: space-between;
-    }
-
-    .download-dropdown .dropdown-menu {
-        width: 100%;
-        min-width: 200px;
-        border: 1px solid #e2e8f0;
-        box-shadow: 0 4px 12px rgba(0,0,0,0.1);
-        border-radius: 6px;
-    }
-
-    .download-dropdown .dropdown-item {
-        display: flex;
-        align-items: center;
-        gap: 8px;
-        padding: 10px 15px;
-        font-size: 14px;
-        color: #333;
-        text-decoration: none;
-        transition: all 0.2s ease;
-    }
-
-    .download-dropdown .dropdown-item:hover {
-        background-color: #f8f9fa;
-        color: #007bff;
-    }
-
-    .download-dropdown .dropdown-item i {
-        width: 16px;
-        text-align: center;
-    }
-
-
-    /* Pagination */
-.pagination-container { 
-    margin-top: 20px; 
     display: flex; 
     justify-content: space-between; 
-    align-items: center; 
+    align-items: flex-end; 
+    margin-bottom: 15px; 
     flex-wrap: wrap; 
-    gap: 10px; 
-}
-.pagination-info { 
-    font-size: 14px; 
-    color: #6c757d; 
-}
-.pagination-wrapper { 
+    gap: 15px; 
+    }
+    .left-controls { 
     display: flex; 
-    justify-content: flex-end; 
-}
-
-    @media (max-width: 768px) {
-        .filter-row { 
-            flex-direction: column; 
-            align-items: stretch; 
-            gap: 10px;
-        }
-        
-        .search-container { 
-            width: 100%; 
-        }
-        
-        .entries-control {
-            justify-content: flex-start;
-        }
-        
-        .button-row {
-            max-width: 100%;
-        }
+    flex-direction: column; 
+    align-items: flex-start; 
+    gap: 10px; 
+    }
+    .right-controls { 
+    display: flex; 
+    align-items: center; 
+    }
+    .entries-control { 
+    display: flex; 
+    align-items: center; 
+    gap: 10px; 
     }
 
-    @media (min-width: 769px) {
-        .button-row {
-            max-width: 180px;
-        }
+    .search-container { 
+    position: relative; 
+    width: 300px; 
+    }
+    .search-container .form-control { 
+    padding-right: 40px; 
+    }
+    .clear-search {
+    position: absolute; 
+    right: 10px; 
+    top: 50%; 
+    transform: translateY(-50%);
+    background: none; 
+    border: none; 
+    color: #999; 
+    cursor: pointer; 
+    display: none;
+    }
+    .clear-search:hover { 
+    color: #333; 
+    }
+
+    .btn-download-pdf { 
+    background: #28a745; 
+    color: #fff; 
+    border: none; 
+    border-radius: 8px; 
+    padding: 8px 14px; 
+    display: flex; 
+    align-items: center; 
+    gap: 6px; 
+    font-size: 14px; 
+    font-weight: 500; 
+    cursor: pointer; 
+    transition: .3s; 
+    font-family: 'Poppins', sans-serif; 
+    text-decoration: none;
+    }
+    .btn-download-pdf:hover { 
+    background: #218838; 
+    color: #fff; 
+    text-decoration: none; 
+    }
+
+    .btn-download-excel { 
+    background: #28a745; 
+    color: #fff; 
+    border: none; 
+    border-radius: 8px; 
+    padding: 8px 14px; 
+    display: flex; 
+    align-items: center; 
+    gap: 6px; font-size: 14px; 
+    font-weight: 500; 
+    cursor: pointer; 
+    transition: .3s; 
+    font-family: 'Poppins', sans-serif; 
+    text-decoration: none;
+    }
+    .btn-download-excel:hover { 
+    background: #218838; 
+    
+        color: #fff; 
+    text-decoration: none; 
+    }
+
+    .badge {
+        padding: 5px 10px;
+        border-radius: 20px;
+        font-weight: 500;
+        font-size: 12px;
+    }
+
+    .bg-success { 
+    background-color: #10b981 !important; 
+    }
+    .bg-danger { 
+    background-color: #ef4444 !important; 
     }
 </style>
 @endpush
 
 <div class="main-content">
     <section class="section">
-        <div class="section-header">
-            <h1>Data APBD Desa</h1>
-        </div>
+        <div class="section-header"><h1>Data APBD Desa</h1></div>
         <div class="section-body">
             <div class="card shadow-sm border-0">
                 <div class="card-body">
-
-                 
                     <div class="control-bar">
-                       
-                        <div class="button-row">
+                        <div class="left-controls">
                             <a href="{{ route('apbd.create') }}" class="btn btn-primary">
-                                <i class="fas fa-plus"></i> Tambah Data APBD
+                                <i class="fas fa-plus"></i> Tambah Data
                             </a>
-                            
-                         
-                            <div class="download-dropdown">
-                                <button class="btn btn-success dropdown-toggle" type="button" id="downloadDropdown" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
-                                    <i class="fas fa-download"></i> Download Data
-                                </button>
-                                <div class="dropdown-menu" aria-labelledby="downloadDropdown">
-                                    <a class="dropdown-item" href="#" id="export-excel-btn">
-                                        <i class="fas fa-file-excel text-success"></i> Download Excel
-                                    </a>
-                                    <a class="dropdown-item" href="#" id="export-pdf-btn">
-                                        <i class="fas fa-file-pdf text-danger"></i> Download PDF
-                                    </a>
-                                </div>
+                            <button class="btn-download-excel" onclick="downloadExcel()">
+                                <i class="fas fa-file-excel"></i> Download Excel
+                            </button>
+                            <button class="btn-download-pdf" onclick="downloadPDF()">
+                                <i class="fas fa-file-pdf"></i> Download PDF
+                            </button>
+                            <div class="entries-control">
+                                <label for="entries-select" class="mb-0">Tampilkan</label>
+                                <select id="entries-select" class="form-control form-control-sm" style="width: auto;">
+                                    <option value="10" {{ request('perPage') == 10 ? 'selected' : '' }}>10</option>
+                                    <option value="25" {{ request('perPage') == 25 ? 'selected' : '' }}>25</option>
+                                    <option value="50" {{ request('perPage') == 50 ? 'selected' : '' }}>50</option>
+                                    <option value="100" {{ request('perPage') == 100 ? 'selected' : '' }}>100</option>
+                                </select>
+                                <span>entri</span>
                             </div>
                         </div>
-
-                    
-                        <div class="filter-row">
-                            <div class="entries-control">
-                                <label for="entries-select" class="mb-0 text-nowrap">Tampilkan</label>
-                                <select id="entries-select" class="form-control form-control-sm" style="width: 80px;">
-                                    <option value="10">10</option>
-                                    <option value="25">25</option>
-                                    <option value="50">50</option>
-                                    <option value="100">100</option>
-                                </select>
-                                <span class="text-nowrap">entri</span>
-                            </div>
-
+                        <div class="right-controls">
                             <div class="search-container">
-                                <input type="text" id="custom-search" class="form-control form-control-sm" placeholder="Cari data...">
-                                <button type="button" id="clear-search" class="clear-search">
+                                <input type="text" class="form-control" id="custom-search" placeholder="Cari data..." value="{{ request('search') }}">
+                                <button class="clear-search" id="clear-search" type="button">
                                     <i class="fas fa-times"></i>
                                 </button>
                             </div>
@@ -284,23 +202,29 @@
                             <tbody>
                                 @foreach ($apbds as $index => $apbd)
                                 <tr>
-                                    <td>{{ $loop->iteration }}</td>
+                                    <td>{{ $apbds->firstItem() + $index }}</td>
                                     <td>{{ $apbd->tahun }}</td>
-                                    <td class="text-end">{{ number_format($apbd->total_pendapatan,0,',','.') }}</td>
-                                    <td class="text-end">{{ number_format($apbd->total_belanja,0,',','.') }}</td>
+                                    <td class="text-end">Rp {{ number_format($apbd->total_pendapatan, 0, ',', '.') }}</td>
+                                    <td class="text-end">Rp {{ number_format($apbd->total_belanja, 0, ',', '.') }}</td>
                                     <td class="text-end">
-                                        <span class="badge {{ $apbd->surplus_defisit >= 0 ? 'bg-success' : 'bg-danger' }} text-white">
-                                            {{ number_format($apbd->surplus_defisit,0,',','.') }}
+                                        <span class="badge {{ $apbd->surplus_defisit >= 0 ? 'bg-success' : 'bg-danger' }}">
+                                            Rp {{ number_format($apbd->surplus_defisit, 0, ',', '.') }}
                                         </span>
                                     </td>
                                     <td class="text-center">{{ $apbd->pendapatan_pad_persen }}%</td>
                                     <td class="text-center">{{ $apbd->pendapatan_transfer_persen }}%</td>
                                     <td class="text-center">{{ $apbd->pendapatan_lain_persen }}%</td>
                                     <td class="action-buttons">
-                                        <a href="{{ route('apbd.edit',$apbd->id) }}" class="btn btn-warning btn-sm"><i class="fas fa-edit"></i></a>
-                                        <form action="{{ route('apbd.destroy',$apbd->id) }}" method="POST" onsubmit="return confirm('Yakin ingin menghapus data ini?')" class="d-inline">
-                                            @csrf @method('DELETE')
-                                            <button type="submit" class="btn btn-danger btn-sm"><i class="fas fa-trash-alt"></i></button>
+                                        <a href="{{ route('apbd.edit', $apbd->id) }}" class="btn btn-warning">
+                                            <i class="fas fa-edit"></i>
+                                        </a>
+                                        <form action="{{ route('apbd.destroy', $apbd->id) }}" method="POST"
+                                              onsubmit="return confirm('Yakin ingin hapus data ini?')">
+                                            @csrf
+                                            @method('DELETE')
+                                            <button type="submit" class="btn btn-danger">
+                                                <i class="fas fa-trash-alt"></i>
+                                            </button>
                                         </form>
                                     </td>
                                 </tr>
@@ -309,274 +233,139 @@
                         </table>
                     </div>
 
-                   
-                    @if($apbds->hasPages())
-                    <div class="pagination-container">
-                        <div class="pagination-info">
-                            Menampilkan {{ ($apbds->currentPage()-1)*$apbds->perPage()+1 }} sampai {{ min($apbds->currentPage()*$apbds->perPage(), $apbds->total()) }} dari {{ $apbds->total() }} entri
+                    <div class="d-flex justify-content-between align-items-center mt-3">
+                        <div>
+                            Menampilkan {{ $apbds->firstItem() ?? 0 }} hingga {{ $apbds->lastItem() ?? 0 }} dari {{ $apbds->total() }} entri
                         </div>
-                        <div class="pagination-wrapper">
-                            {{ $apbds->links() }}
-                        </div>
+                        <div>{{ $apbds->links('pagination::bootstrap-4') }}</div>
                     </div>
-                    @endif
 
                 </div>
             </div>
         </div>
     </section>
 </div>
+@endsection
 
 @push('scripts')
-<script src="https://code.jquery.com/jquery-3.7.0.min.js"></script>
-<script src="https://cdn.datatables.net/1.13.6/js/jquery.dataTables.min.js"></script>
-<script src="https://cdn.datatables.net/1.13.6/js/dataTables.bootstrap4.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.28/jspdf.plugin.autotable.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
 
 <script>
-$(document).ready(function(){
+    function downloadExcel() {
+        const btn = document.querySelector('.btn-download-excel');
+        const originalText = btn.innerHTML;
+        btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Membuat Excel...';
+        btn.disabled = true;
 
-    
-    var table = $('#table-apbd').DataTable({
-        pageLength: parseInt($('#entries-select').val()) || 10,
-        lengthChange: false,
-        paging: false, 
-        searching: true,
-        ordering: true,
-        info: false,
-        autoWidth: false,
-        language: { 
-            url: 'https://cdn.datatables.net/plug-ins/2.1.0/i18n/id.json',
-            search: "Cari:",
-            searchPlaceholder: "Cari data..."
-        },
-        columnDefs: [
-            { orderable: false, targets: [0, 8] },
-            { className: "dt-center", targets: [0, 1, 5, 6, 7, 8] }, 
-            { className: "dt-right", targets: [2, 3, 4] } 
-        ],
-        dom: '<"row"<"col-sm-12"tr>>', 
-        drawCallback: function(settings) {
-           
-            var api = this.api();
-            var rows = api.rows({page:'current'}).nodes();
-            var start = 0;
-            
-            api.column(0, {page:'current'}).nodes().each(function(cell, i) {
-                cell.innerHTML = start + i + 1;
-            });
-        }
-    });
-
-    $('#custom-search').on('keyup', function(){
-        table.search(this.value).draw();
-        $('#clear-search').toggle(this.value.length > 0);
-    });
-    
-    $('#clear-search').on('click', function(){
-        $('#custom-search').val('').trigger('keyup').focus();
-    });
-
-   
-    $('#entries-select').on('change', function(){
-       
-        alert('Fitur pagination telah dinonaktifkan. Semua data akan ditampilkan sekaligus.');
-    });
-
-  
-    $('#export-excel-btn').on('click', function(e){
-        e.preventDefault();
-        console.log('Export Excel clicked');
-        
         try {
-            var wb = XLSX.utils.book_new();
-            var ws_data = [];
+            const table = document.querySelector('#table-apbd').cloneNode(true);
             
-       
-            var headers = [];
-            $('#table-apbd thead tr th').each(function(){
-                if($(this).text() !== "Aksi"){ 
-                    headers.push($(this).text().trim()); 
-                }
+            // Remove action column
+            table.querySelectorAll('tr').forEach(row => {
+                const cells = row.querySelectorAll('td, th');
+                if (cells.length > 0) row.removeChild(cells[cells.length - 1]);
             });
-            ws_data.push(headers);
-            
-          
-            var allData = table.rows().data();
-            
-            for (var i = 0; i < allData.length; i++) {
-                var row = [];
-                var rowData = allData[i];
-                
-               
-                for (var j = 0; j < rowData.length - 1; j++) {
-                    var cellContent = rowData[j];
-                    
-                    
-                    if (typeof cellContent === 'string' && cellContent.includes('<')) {
-                        var tempDiv = document.createElement('div');
-                        tempDiv.innerHTML = cellContent;
-                        cellContent = tempDiv.textContent || tempDiv.innerText || '';
-                    }
-                    
-                    row.push(cellContent);
-                }
-                ws_data.push(row);
-            }
-            
-        
-            var ws = XLSX.utils.aoa_to_sheet(ws_data);
-            
-            
-            var colWidths = [
-                {wch: 5},   
-                {wch: 8}, 
-                {wch: 15},  
-                {wch: 15}, 
-                {wch: 15},  
-                {wch: 10}, 
-                {wch: 12}, 
-                {wch: 10}   
-            ];
-            ws['!cols'] = colWidths;
-            
-         
-            XLSX.utils.book_append_sheet(wb, ws, "APBD Desa");
-            
-        
-            var fileName = "data_apbd_desa_" + new Date().toISOString().split('T')[0] + ".xlsx";
-            XLSX.writeFile(wb, fileName);
-            
-            console.log('Excel export successful');
-            
-        } catch (error) {
-            console.error('Error exporting Excel:', error);
-            alert('Terjadi kesalahan saat mengekspor ke Excel: ' + error.message);
-        }
-    });
 
-    $('#export-pdf-btn').on('click', function(e){
-        e.preventDefault();
-        console.log('Export PDF clicked');
-        
+            // Convert to Excel
+            const wb = XLSX.utils.table_to_book(table);
+            XLSX.writeFile(wb, `Data_APBD_Desa_${new Date().toISOString().split('T')[0]}.xlsx`);
+
+        } catch(e) {
+            console.error(e);
+            alert('Terjadi kesalahan saat membuat Excel.');
+        } finally {
+            btn.innerHTML = originalText;
+            btn.disabled = false;
+        }
+    }
+
+    async function downloadPDF() {
+        const btn = document.querySelector('.btn-download-pdf');
+        const originalText = btn.innerHTML;
+        btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Membuat PDF...';
+        btn.disabled = true;
+
         try {
-           
-            if (typeof window.jspdf === 'undefined') {
-                throw new Error('jsPDF library tidak ditemukan');
-            }
-            
-            const { jsPDF } = window.jspdf;
-            const doc = new jsPDF('landscape');
-            
-          
-            doc.setFontSize(16);
-            doc.setTextColor(40, 40, 40);
-            doc.text('DATA APBD DESA', 148, 15, { align: 'center' });
-            
-       
-            doc.setFontSize(10);
-            doc.setTextColor(100, 100, 100);
-            doc.text('Dicetak pada: ' + new Date().toLocaleDateString('id-ID', {
-                weekday: 'long',
-                year: 'numeric',
-                month: 'long',
-                day: 'numeric'
-            }), 148, 22, { align: 'center' });
-            
-           
-            var headers = [];
-            var rows = [];
-            
-           
-            $('#table-apbd thead tr th').each(function(){
-                if($(this).text() !== "Aksi"){ 
-                    headers.push($(this).text().trim()); 
+            const element = document.createElement('div');
+            element.style.padding = '20px';
+            element.innerHTML = `<div style="text-align:center;margin-bottom:20px;">
+                <h2 style="margin:0;color:#333;">Data APBD Desa</h2>
+                <p style="margin:5px 0 0 0;color:#666;">Tanggal: ${new Date().toLocaleDateString('id-ID')}</p>
+            </div>`;
+
+            const table = document.querySelector('#table-apbd').cloneNode(true);
+            table.querySelectorAll('tr').forEach(row => {
+                const cells = row.querySelectorAll('td, th');
+                if (cells.length > 0) row.removeChild(cells[cells.length - 1]);
+            });
+
+            table.style.width='100%'; table.style.borderCollapse='collapse'; table.style.fontSize='10px'; table.style.fontFamily='Arial, sans-serif';
+            table.querySelectorAll('th').forEach(th=>{
+                th.style.backgroundColor='#4f46e5'; th.style.color='white'; th.style.border='1px solid #3730a3';
+                th.style.padding='6px'; th.style.textAlign='center'; th.style.fontWeight='bold';
+            });
+            table.querySelectorAll('td').forEach(td=>{
+                td.style.border='1px solid #e5e7eb'; td.style.padding='5px'; td.style.verticalAlign='middle';
+            });
+            table.querySelectorAll('td:nth-child(3), td:nth-child(4), td:nth-child(5)').forEach(td=>{ td.style.textAlign='right'; });
+            table.querySelectorAll('td:nth-child(6), td:nth-child(7), td:nth-child(8)').forEach(td=>{ td.style.textAlign='center'; });
+
+            element.appendChild(table);
+
+            await html2pdf().set({
+                margin:[10,10,10,10],
+                filename:'Data_APBD_Desa.pdf',
+                image:{type:'jpeg',quality:0.8},
+                html2canvas:{scale:2,useCORS:true,logging:false,allowTaint:true},
+                jsPDF:{unit:'mm',format:'a4',orientation:'landscape'}
+            }).from(element).save();
+
+        } catch(e) {
+            console.error(e);
+            alert('Terjadi kesalahan saat membuat PDF.');
+        } finally {
+            btn.innerHTML = originalText;
+            btn.disabled = false;
+        }
+    }
+
+    document.addEventListener('DOMContentLoaded', function(){
+        const searchInput = document.getElementById('custom-search');
+        const clearSearch = document.getElementById('clear-search');
+        const entriesSelect = document.getElementById('entries-select');
+
+        if(entriesSelect){
+            entriesSelect.addEventListener('change', function(){
+                const perPage = this.value;
+                const url = new URL(window.location.href);
+                url.searchParams.set('perPage', perPage);
+                window.location.href = url.toString();
+            });
+        }
+
+        if(searchInput && clearSearch){
+            searchInput.addEventListener('input',()=>{ 
+                clearSearch.style.display = searchInput.value ? 'block':'none'; 
+            });
+            clearSearch.addEventListener('click', ()=>{
+                searchInput.value=''; clearSearch.style.display='none';
+                const url=new URL(window.location.href);
+                url.searchParams.delete('search');
+                window.location.href=url.toString();
+            });
+            searchInput.addEventListener('keypress', function(e){
+                if(e.key==='Enter'){
+                    const searchTerm=this.value;
+                    const url=new URL(window.location.href);
+                    if(searchTerm) url.searchParams.set('search', searchTerm);
+                    else url.searchParams.delete('search');
+                    window.location.href=url.toString();
                 }
             });
             
-       
-            var allData = table.rows().data();
-            
-            for (var i = 0; i < allData.length; i++) {
-                var rowData = [];
-                var data = allData[i];
-                
-                
-                for (var j = 0; j < data.length - 1; j++) {
-                    var cellContent = data[j];
-                    
-                    
-                    if (typeof cellContent === 'string' && cellContent.includes('<')) {
-                        var tempDiv = document.createElement('div');
-                        tempDiv.innerHTML = cellContent;
-                        cellContent = tempDiv.textContent || tempDiv.innerText || '';
-                    }
-                    
-                    rowData.push(cellContent);
-                }
-                rows.push(rowData);
-            }
-            
-     
-            if (rows.length === 0) {
-                doc.text('Tidak ada data untuk ditampilkan', 20, 40);
-            } else {
-             
-                doc.autoTable({
-                    head: [headers],
-                    body: rows,
-                    startY: 35,
-                    theme: 'grid',
-                    styles: {
-                        fontSize: 9,
-                        cellPadding: 3,
-                        overflow: 'linebreak'
-                    },
-                    headStyles: {
-                        fillColor: [41, 128, 185],
-                        textColor: 255,
-                        fontStyle: 'bold',
-                        halign: 'center'
-                    },
-                    bodyStyles: {
-                        halign: 'left'
-                    },
-                    columnStyles: {
-                        0: { halign: 'center', cellWidth: 15 },
-                        1: { halign: 'center', cellWidth: 20 }, 
-                        2: { halign: 'right', cellWidth: 30 }, 
-                        3: { halign: 'right', cellWidth: 30 },  
-                        4: { halign: 'right', cellWidth: 25 }, 
-                        5: { halign: 'center', cellWidth: 20 }, 
-                        6: { halign: 'center', cellWidth: 25 },
-                        7: { halign: 'center', cellWidth: 20 }
-                    },
-                    margin: { top: 35 },
-                    didDrawPage: function (data) {
-                        // Footer
-                        var pageCount = doc.internal.getNumberOfPages();
-                        doc.setFontSize(8);
-                        doc.setTextColor(150, 150, 150);
-                        doc.text('Halaman ' + data.pageNumber + ' dari ' + pageCount, doc.internal.pageSize.width / 2, doc.internal.pageSize.height - 10, { align: 'center' });
-                    }
-                });
-            }
-            
-           
-            var fileName = 'data_apbd_desa_' + new Date().toISOString().split('T')[0] + '.pdf';
-            doc.save(fileName);
-            
-            console.log('PDF export successful');
-            
-        } catch (error) {
-            console.error('Error exporting PDF:', error);
-            alert('Terjadi kesalahan saat mengekspor ke PDF: ' + error.message);
+            clearSearch.style.display = searchInput.value ? 'block' : 'none';
         }
     });
-
-});
 </script>
 @endpush
-@endsection

@@ -1,186 +1,52 @@
 @extends('layouts.app', ['title' => 'Permohonan Informasi'])
 
+@section('content')
 @push('styles')
-<link rel="stylesheet" href="{{ asset('library/datatables.net-bs4/css/dataTables.bootstrap4.min.css') }}">
-<style>
-    .card {
-        border-radius: 10px;
-        overflow: hidden;
-    }
+<link rel="stylesheet" href="https://cdn.datatables.net/1.13.6/css/dataTables.bootstrap4.min.css">
+<link rel="stylesheet" href="https://cdn.datatables.net/buttons/2.4.1/css/buttons.bootstrap4.min.css">
 
-    table th, table td {
-        vertical-align: middle !important;
-        text-align: center;
+<style>
+    #table-permohonan tbody tr:hover { background-color: #f2f7fb; }
+
+    .action-buttons { display: flex; gap: 5px; justify-content: center; }
+    .action-buttons .btn {
+        width: 40px; height: 40px; font-size: 16px;
+        display: flex; align-items: center; justify-content: center;
+        padding: 0; border-radius: 6px; color: white;
+        transition: transform 0.2s;
     }
+    .action-buttons .btn-warning { background-color: #FFA500; border: none; }
+    .action-buttons .btn-danger { background-color: #FF4D4F; border: none; }
+    .action-buttons .btn-info { background-color: #17a2b8; border: none; }
+    .action-buttons .btn:hover { transform: scale(1.1); }
+
+    .pagination { justify-content: flex-end !important; }
+
+    .control-bar { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 15px; flex-wrap: wrap; gap: 15px; }
+    .left-controls { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; }
+    .right-controls { display: flex; align-items: center; }
+    .entries-control { display: flex; align-items: center; gap: 10px; }
+
+    .search-container { position: relative; width: 300px; }
+    .search-container .form-control { padding-right: 40px; }
+    .clear-search {
+        position: absolute; right: 10px; top: 50%; transform: translateY(-50%);
+        background: none; border: none; color: #999; cursor: pointer; display: none;
+    }
+    .clear-search:hover { color: #333; }
+
+    .btn-download-excel { 
+        background: #28a745; color: #fff; border: none; border-radius: 8px; padding: 8px 14px; 
+        display: flex; align-items: center; gap: 6px; font-size: 14px; font-weight: 500; cursor: pointer; 
+        transition: .3s; font-family: 'Poppins', sans-serif; text-decoration: none;
+    }
+    .btn-download-excel:hover { background: #218838; color: #fff; text-decoration: none; }
 
     .status-select {
         min-width: 130px;
         border-radius: 6px;
-    }
-
-    .btn-sm i {
-        margin-right: 4px;
-    }
-
-    .table thead th {
-        background-color: #1abc9c;
-        color: white;
-    }
-
-    .btn-download-excel { 
-        background: #16a34a; 
-        color: #fff; 
-        border: none; 
-        border-radius: 8px; 
-        padding: 8px 14px; 
-        display: flex; 
-        align-items: center; 
-        gap: 6px; 
-        font-size: 14px; 
-        font-weight: 500; 
-        cursor: pointer; 
-        transition: .3s; 
-        font-family: 'Poppins', sans-serif; 
-        text-decoration: none;
-        margin-bottom: 15px;
-    }
-
-    .btn-download-excel:hover { 
-        background: #15803d; 
-        color: #fff;
-        text-decoration: none;
-    }
-
-    .dataTables-controls {
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        margin-bottom: 15px;
-        flex-wrap: wrap;
-        gap: 15px;
-    }
-
-    .dataTables-length {
-        display: flex;
-        align-items: center;
-        gap: 8px;
-        flex-wrap: wrap;
-    }
-
-    .dataTables-filter {
-        display: flex;
-        align-items: center;
-        gap: 8px;
-        flex-wrap: wrap;
-    }
-
-    .dataTables-length label,
-    .dataTables-filter label {
-        margin-bottom: 0;
-        font-weight: 500;
-        white-space: nowrap;
-    }
-
-    .dataTables-length select {
-        width: auto;
-        display: inline-block;
-        min-width: 70px;
-    }
-
-    .dataTables-filter input {
-        width: auto;
-        display: inline-block;
-        min-width: 150px;
-    }
-
-    .pagination-container {
-        margin-top: 20px;
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        flex-wrap: wrap;
-        gap: 10px;
-    }
-
-    .pagination-info {
         font-size: 14px;
-        color: #6c757d;
-    }
-
-    .pagination-wrapper {
-        display: flex;
-        justify-content: flex-end;
-    }
-
-    @media (max-width: 576px) {
-        .dataTables-controls {
-            flex-direction: column;
-            align-items: stretch;
-            gap: 10px;
-        }
-        
-        .dataTables-length,
-        .dataTables-filter {
-            justify-content: space-between;
-            width: 100%;
-            background: #f8f9fa;
-            padding: 10px;
-            border-radius: 8px;
-            border: 1px solid #e9ecef;
-        }
-        
-        .dataTables-length {
-            order: 1;
-        }
-        
-        .dataTables-filter {
-            order: 2;
-        }
-        
-        .btn-download-excel {
-            width: 100%;
-            justify-content: center;
-        }
-        
-        .dataTables-length select {
-            flex: 1;
-            max-width: 80px;
-        }
-        
-        .dataTables-filter input {
-            flex: 1;
-            min-width: 120px;
-        }
-        
-        .pagination-container {
-            flex-direction: column;
-            text-align: center;
-        }
-        
-        .pagination-wrapper {
-            justify-content: center;
-            width: 100%;
-        }
-        
-        .pagination-info {
-            text-align: center;
-            width: 100%;
-        }
-    }
-
-    @media (min-width: 577px) {
-        .dataTables-controls {
-            flex-direction: row;
-            justify-content: space-between;
-        }
-        
-        .dataTables-length {
-            order: 1;
-        }
-        
-        .dataTables-filter {
-            order: 2;
-        }
+        padding: 6px 10px;
     }
 
     td.permohonan-col {
@@ -198,20 +64,124 @@
         background: white;
         box-shadow: 0 0 10px rgba(0,0,0,0.1);
     }
+
+    .badge-light {
+        background-color: #f8f9fa;
+        color: #6c757d;
+        font-weight: 500;
+    }
+
+    /* Modal styles */
+    .modal-dialog {
+        max-width: 90%;
+        margin: 1.75rem auto;
+    }
+
+    .modal-content {
+        border-radius: 10px;
+        border: none;
+        box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+    }
+
+    .modal-header {
+        background-color: #f8f9fa;
+        border-bottom: 1px solid #dee2e6;
+        padding: 1rem 1.5rem;
+    }
+
+    .modal-body {
+        padding: 1.5rem;
+        max-height: 70vh;
+        overflow-y: auto;
+    }
+
+    .modal-body img {
+        max-width: 100%;
+        height: auto;
+        display: block;
+        margin: 0 auto;
+    }
+
+    .modal-body iframe {
+        width: 100%;
+        height: 500px;
+        border: none;
+    }
+
+    .modal-body .file-info {
+        background-color: #f8f9fa;
+        padding: 15px;
+        border-radius: 5px;
+        margin-bottom: 15px;
+    }
+
+    .btn-view-file {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        background-color: #17a2b8;
+        color: white;
+        border: none;
+        border-radius: 6px;
+        padding: 6px 12px;
+        font-size: 14px;
+        transition: all 0.3s;
+        text-decoration: none;
+    }
+
+    .btn-view-file:hover {
+        background-color: #138496;
+        color: white;
+        text-decoration: none;
+        transform: translateY(-2px);
+        box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    }
+
+    @media (max-width: 768px) {
+        .control-bar {
+            flex-direction: column;
+            align-items: stretch;
+        }
+        
+        .left-controls {
+            width: 100%;
+        }
+        
+        .right-controls {
+            width: 100%;
+            justify-content: space-between;
+        }
+        
+        .search-container {
+            width: 100%;
+        }
+        
+        .entries-control {
+            flex-wrap: wrap;
+        }
+        
+        td.permohonan-col {
+            max-width: 150px;
+        }
+        
+        .modal-dialog {
+            max-width: 95%;
+            margin: 0.5rem auto;
+        }
+        
+        .modal-body iframe {
+            height: 300px;
+        }
+    }
 </style>
 @endpush
 
-@section('content')
 <div class="main-content">
     <section class="section">
-        <div class="section-header">
-            <h1>📄 Daftar Permohonan Informasi</h1>
-        </div>
-
+        <div class="section-header"><h1>Daftar Permohonan Informasi</h1></div>
         <div class="section-body">
-            <div class="card shadow">
+            <div class="card shadow-sm border-0">
                 <div class="card-body">
-
                     @if(session('success'))
                         <div class="alert alert-success alert-dismissible fade show" role="alert">
                             <i class="fas fa-check-circle mr-2"></i>{{ session('success') }}
@@ -221,35 +191,35 @@
                         </div>
                     @endif
 
-                    <button class="btn-download-excel" onclick="downloadExcel()">
-                        <i class="fas fa-file-excel"></i> Download Excel
-                    </button>
-
-                    <form method="GET" action="{{ route('permohonan.index') }}" id="filter-form">
-                        <div class="dataTables-controls">
-                            <div class="dataTables-length">
-                                <label for="per_page">Show</label>
-                                <select name="per_page" id="per_page" class="form-control form-control-sm" onchange="document.getElementById('filter-form').submit()">
+                    <div class="control-bar">
+                        <div class="left-controls">
+                            <button class="btn-download-excel" onclick="downloadExcel()">
+                                <i class="fas fa-file-excel"></i> Download Excel
+                            </button>
+                            <div class="entries-control">
+                                <label for="entries-select" class="mb-0">Tampilkan</label>
+                                <select id="entries-select" class="form-control form-control-sm" style="width: auto;">
                                     <option value="10" {{ request('per_page', 10) == 10 ? 'selected' : '' }}>10</option>
                                     <option value="25" {{ request('per_page') == 25 ? 'selected' : '' }}>25</option>
                                     <option value="50" {{ request('per_page') == 50 ? 'selected' : '' }}>50</option>
                                     <option value="100" {{ request('per_page') == 100 ? 'selected' : '' }}>100</option>
                                 </select>
-                                <span>entries</span>
-                            </div>
-                            <div class="dataTables-filter">
-                                <label for="search">Search:</label>
-                                <input type="search" name="search" id="search" class="form-control form-control-sm" placeholder="Cari..." value="{{ request('search') }}" onkeypress="if(event.keyCode == 13) { document.getElementById('filter-form').submit() }">
-                                @if(request('search'))
-                                    <a href="{{ route('permohonan.index') }}" class="btn btn-sm btn-outline-secondary ml-2">Reset</a>
-                                @endif
+                                <span>entri</span>
                             </div>
                         </div>
-                    </form>
+                        <div class="right-controls">
+                            <div class="search-container">
+                                <input type="text" class="form-control" id="custom-search" placeholder="Cari data..." value="{{ request('search') }}">
+                                <button class="clear-search" id="clear-search" type="button">
+                                    <i class="fas fa-times"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
 
                     <div class="table-responsive">
-                        <table class="table table-bordered table-hover" id="table-permohonan">
-                            <thead>
+                        <table class="table table-striped table-hover" id="table-permohonan">
+                            <thead class="thead-dark">
                                 <tr>
                                     <th>No</th>
                                     <th>Nama</th>
@@ -263,23 +233,28 @@
                                 </tr>
                             </thead>
                             <tbody>
-                                @forelse($permohonans as $key => $permohonan)
+                                @foreach($permohonans as $index => $permohonan)
                                 <tr>
-                                    <td>{{ $permohonans->firstItem() + $key }}</td>
+                                    <td>{{ $permohonans->firstItem() + $index }}</td>
                                     <td>{{ $permohonan->nama }}</td>
                                     <td>{{ $permohonan->nomor_telepon }}</td>
                                     <td>{{ $permohonan->asal_instansi ?? '-' }}</td>
                                     <td>{{ $permohonan->alamat_email }}</td>
-                                    <td class="text-left permohonan-col" title="{{ $permohonan->permohonan }}">{{ Str::limit($permohonan->permohonan, 80) }}</td>
+                                    <td class="text-left permohonan-col" title="{{ $permohonan->permohonan }}">
+                                        {{ Str::limit($permohonan->permohonan, 80) }}
+                                    </td>
                                     <td>
-                                        @if ($permohonan->file_path)
-                                            <a href="{{ asset('storage/' . $permohonan->file_path) }}" 
-                                               target="_blank" 
-                                               class="btn btn-outline-primary btn-sm">
-                                               <i class="fas fa-file-alt"></i> Lihat
-                                            </a>
+                                        @if($permohonan->file_path)
+                                            <button type="button" 
+                                                    class="btn-view-file" 
+                                                    data-toggle="modal" 
+                                                    data-target="#fileModal"
+                                                    data-file-url="{{ asset('storage/' . $permohonan->file_path) }}"
+                                                    data-file-name="{{ basename($permohonan->file_path) }}">
+                                                <i class="fas fa-eye"></i> Lihat
+                                            </button>
                                         @else
-                                            <span class="badge badge-light text-muted">Tidak ada file</span>
+                                            <span class="text-muted">-</span>
                                         @endif
                                     </td>
                                     <td>
@@ -295,68 +270,173 @@
                                             </select>
                                         </form>
                                     </td>
-                                    <td>
-                                        <div class="d-flex justify-content-center">
-                                            <a href="{{ route('permohonan.edit', $permohonan->id) }}" 
-                                               class="btn btn-warning btn-sm mr-1">
-                                               <i class="fas fa-edit"></i>Edit
-                                            </a>
-                                            <form action="{{ route('permohonan.destroy', $permohonan->id) }}" 
-                                                  method="POST" 
-                                                  onsubmit="return confirm('Yakin ingin menghapus data ini?')">
-                                                @csrf
-                                                @method('DELETE')
-                                                <button class="btn btn-danger btn-sm">
-                                                    <i class="fas fa-trash-alt"></i>Hapus
-                                                </button>
-                                            </form>
-                                        </div>
+                                    <td class="action-buttons">
+                                        <a href="{{ route('permohonan.edit', $permohonan->id) }}" 
+                                           class="btn btn-warning">
+                                            <i class="fas fa-edit"></i>
+                                        </a>
+                                        <form action="{{ route('permohonan.destroy', $permohonan->id) }}" 
+                                              method="POST" 
+                                              onsubmit="return confirm('Yakin ingin menghapus data ini?')">
+                                            @csrf
+                                            @method('DELETE')
+                                            <button type="submit" class="btn btn-danger">
+                                                <i class="fas fa-trash-alt"></i>
+                                            </button>
+                                        </form>
                                     </td>
                                 </tr>
-                                @empty
-                                <tr>
-                                    <td colspan="9" class="text-center text-muted">Belum ada data permohonan</td>
-                                </tr>
-                                @endforelse
+                                @endforeach
                             </tbody>
                         </table>
                     </div>
 
-                    @if($permohonans->hasPages())
-                    <div class="pagination-container">
-                        <div class="pagination-info">
-                            Menampilkan {{ ($permohonans->currentPage() - 1) * $permohonans->perPage() + 1 }} 
-                            sampai {{ min($permohonans->currentPage() * $permohonans->perPage(), $permohonans->total()) }} 
-                            dari {{ $permohonans->total() }} entri
+                    <div class="d-flex justify-content-between align-items-center mt-3">
+                        <div>
+                            Menampilkan {{ $permohonans->firstItem() ?? 0 }} hingga {{ $permohonans->lastItem() ?? 0 }} dari {{ $permohonans->total() }} entri
                         </div>
-                        <div class="pagination-wrapper">
-                            {{ $permohonans->links('pagination::bootstrap-4') }}
-                        </div>
+                        <div>{{ $permohonans->links('pagination::bootstrap-4') }}</div>
                     </div>
-                    @endif
+
                 </div>
             </div>
         </div>
     </section>
 </div>
+
+<div class="modal fade" id="fileModal" tabindex="-1" role="dialog" aria-labelledby="fileModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="fileModalLabel">Lampiran Permohonan</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div id="file-info" class="file-info mb-3">
+                    <p><strong>Nama File:</strong> <span id="file-name"></span></p>
+                </div>
+                <div id="file-preview"></div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-dismiss="modal">Tutup</button>
+                <a href="#" id="download-file" class="btn btn-primary" download>
+                    <i class="fas fa-download"></i> Download
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+
 @endsection
 
 @push('scripts')
-<script src="https://code.jquery.com/jquery-3.6.4.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
 
 <script>
-function downloadExcel(){ 
-    const wb = XLSX.utils.table_to_book(document.getElementById("table-permohonan")); 
-    XLSX.writeFile(wb, "Data_Permohonan_Informasi_Desa_Manggalung.xlsx"); 
+function downloadExcel() {
+    const btn = document.querySelector('.btn-download-excel');
+    const originalText = btn.innerHTML;
+    btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Membuat Excel...';
+    btn.disabled = true;
+
+    try {
+        const table = document.querySelector('#table-permohonan').cloneNode(true);
+        
+        table.querySelectorAll('tr').forEach(row => {
+            const cells = row.querySelectorAll('td, th');
+            if (cells.length > 0) row.removeChild(cells[cells.length - 1]);
+        });
+
+        const wb = XLSX.utils.table_to_book(table);
+        XLSX.writeFile(wb, `Data_Permohonan_Informasi_${new Date().toISOString().split('T')[0]}.xlsx`);
+
+    } catch(e) {
+        console.error(e);
+        alert('Terjadi kesalahan saat membuat Excel.');
+    } finally {
+        btn.innerHTML = originalText;
+        btn.disabled = false;
+    }
 }
 
-$(document).ready(function() {
-    $("#search").on("keyup", function() {
-        var value = $(this).val().toLowerCase();
-        $("#table-permohonan tbody tr").filter(function() {
-            $(this).toggle($(this).text().toLowerCase().indexOf(value) > -1);
+document.addEventListener('DOMContentLoaded', function(){
+    const searchInput = document.getElementById('custom-search');
+    const clearSearch = document.getElementById('clear-search');
+    const entriesSelect = document.getElementById('entries-select');
+
+    // Entries select handler
+    if(entriesSelect){
+        entriesSelect.addEventListener('change', function(){
+            const perPage = this.value;
+            const url = new URL(window.location.href);
+            url.searchParams.set('per_page', perPage);
+            window.location.href = url.toString();
         });
+    }
+
+    // Search functionality
+    if(searchInput && clearSearch){
+        searchInput.addEventListener('input', () => { 
+            clearSearch.style.display = searchInput.value ? 'block' : 'none'; 
+        });
+        
+        clearSearch.addEventListener('click', () => {
+            searchInput.value = ''; 
+            clearSearch.style.display = 'none';
+            const url = new URL(window.location.href);
+            url.searchParams.delete('search');
+            window.location.href = url.toString();
+        });
+        
+        searchInput.addEventListener('keypress', function(e){
+            if(e.key === 'Enter'){
+                const searchTerm = this.value;
+                const url = new URL(window.location.href);
+                if(searchTerm) {
+                    url.searchParams.set('search', searchTerm);
+                } else {
+                    url.searchParams.delete('search');
+                }
+                window.location.href = url.toString();
+            }
+        });
+        
+        clearSearch.style.display = searchInput.value ? 'block' : 'none';
+    }
+
+    $('#fileModal').on('show.bs.modal', function (event) {
+        const button = $(event.relatedTarget);
+        const fileUrl = button.data('file-url');
+        const fileName = button.data('file-name');
+        const fileExt = fileName.split('.').pop().toLowerCase();
+        
+        $('#file-name').text(fileName);
+        $('#download-file').attr('href', fileUrl).attr('download', fileName);
+        
+        $('#file-preview').empty();
+        
+        if (['jpg', 'jpeg', 'png', 'gif', 'bmp'].includes(fileExt)) {
+            $('#file-preview').html(`<img src="${fileUrl}" class="img-fluid" alt="${fileName}">`);
+        } else if (['pdf'].includes(fileExt)) {
+            $('#file-preview').html(`<iframe src="${fileUrl}" frameborder="0"></iframe>`);
+        } else if (['txt', 'csv'].includes(fileExt)) {
+            $.get(fileUrl, function(data) {
+                $('#file-preview').html(`<pre class="bg-light p-3 rounded">${data}</pre>`);
+            }).fail(function() {
+                $('#file-preview').html('<div class="alert alert-info">File tidak dapat ditampilkan. Silakan download untuk melihat isinya.</div>');
+            });
+        } else if (['doc', 'docx', 'xls', 'xlsx', 'ppt', 'pptx'].includes(fileExt)) {
+            $('#file-preview').html('<div class="alert alert-info">File dokumen tidak dapat ditampilkan langsung. Silakan download untuk membuka file.</div>');
+        } else {
+            $('#file-preview').html('<div class="alert alert-warning">Format file tidak didukung untuk preview. Silakan download untuk membuka file.</div>');
+        }
+    });
+    
+    $('#fileModal').on('hidden.bs.modal', function () {
+        $('#file-preview').empty();
+        $('#file-name').text('');
     });
 });
 </script>
