@@ -1,4 +1,4 @@
-@extends('layouts.app', ['title' => 'Tambah Agenda'])
+@extends('layouts.app')
 
 @section('content')
 <div class="main-content">

@@ -62,8 +62,11 @@ class PengaduanController extends Controller
 }
     
 
+
     public function updateStatus(Request $request, $id)
     {
+        dump($request);
+
         $request->validate([
             'status' => 'required|in:baru,diproses,selesai,ditolak',
         ]);
