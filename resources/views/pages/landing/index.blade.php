@@ -2166,7 +2166,6 @@ img {
 </style>
 @endpush
 
-<!-- Kode HTML tetap sama seperti sebelumnya -->
 <div class="hero-section">
     <div class="hero-content">
         <h2 class="typing-text">Selamat Datang di Website Resmi</h2>
