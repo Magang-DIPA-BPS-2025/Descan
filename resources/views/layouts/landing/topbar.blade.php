@@ -100,11 +100,11 @@
                     <a href="{{ route('ppid') }}" class="dropdown-link {{ request()->routeIs('ppid') ? 'active' : '' }}">
                         <i class="fas fa-info-circle dropdown-icon"></i>PPID
                     </a>
-                    <a href="{{ route('belanja') }}" class="dropdown-link {{ request()->routeIs('belanja') ? 'active' : '' }}">
-                        <i class="fas fa-shopping-bag dropdown-icon"></i>UMKM
-                    </a>
                     <a href="{{ route('permohonan.userStatus') }}" class="dropdown-link {{ request()->routeIs('permohonan.userStatus') ? 'active' : '' }}">
                         <i class="fas fa-file-contract dropdown-icon"></i>Status Permohonan
+                    </a> 
+                    <a href="{{ route('belanja') }}" class="dropdown-link {{ request()->routeIs('belanja') ? 'active' : '' }}">
+                        <i class="fas fa-shopping-bag dropdown-icon"></i>UMKM
                     </a>
                 </div>
             </li>

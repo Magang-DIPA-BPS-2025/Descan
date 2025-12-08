@@ -81,6 +81,7 @@
             }
             .clear-search:hover { color: #333; }
 
+            /* TABEL YANG SUDAH BAGUS (seperti sebelumnya) */
             .table-custom {
                 width: 100%;
                 border-collapse: collapse;

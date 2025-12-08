@@ -3,10 +3,8 @@
 @push('styles')
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
 <style>
-/* Import Google Fonts */
 @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Open+Sans:wght@300;400;500;600&display=swap');
 
-/* Font Variables */
 :root {
     --font-heading: 'Poppins', sans-serif;
     --font-body: 'Open Sans', sans-serif;
@@ -14,7 +12,6 @@
     --color-primary-hover: #1B5E20;
 }
 
-/* Apply Fonts */
 .umkm-heading {
     font-family: var(--font-heading) !important;
     font-weight: 700 !important;
@@ -32,14 +29,12 @@
     font-weight: 600 !important;
 }
 
-/* ========== GLOBAL ========== */
 .container-main { 
     max-width: 1400px; 
     margin: auto; 
     padding: 20px; 
 }
 
-/* Header Section - Sama seperti halaman jumlah penduduk */
 .gallery-header {
     margin-bottom: 2rem;
     margin-top: -1rem;
@@ -156,6 +151,75 @@
 
 .info-line i { color: var(--color-primary); }
 
+/* Tombol Aksi */
+.d-grid {
+    display: grid;
+    gap: 10px;
+    margin-top: auto;
+    padding-top: 15px;
+}
+
+.umkm-btn {
+    background: linear-gradient(135deg, #2E7D32, #4CAF50);
+    color: white;
+    border: none;
+    padding: 10px 16px;
+    border-radius: 8px;
+    font-size: 0.9rem;
+    font-weight: 500;
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    transition: all 0.3s ease;
+    font-family: var(--font-body);
+    text-align: center;
+    cursor: pointer;
+    width: 100%;
+}
+
+.umkm-btn:hover {
+    background: linear-gradient(135deg, #1B5E20, #388E3C);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(46, 125, 50, 0.2);
+    color: white;
+    text-decoration: none;
+}
+
+.btn-outline-success {
+    background: white;
+    color: #2E7D32;
+    border: 2px solid #2E7D32;
+    padding: 10px 16px;
+    border-radius: 8px;
+    font-size: 0.9rem;
+    font-weight: 500;
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    transition: all 0.3s ease;
+    font-family: var(--font-body);
+    text-align: center;
+    cursor: pointer;
+    width: 100%;
+}
+
+.btn-outline-success:hover {
+    background: #2E7D32;
+    color: white;
+    border-color: #2E7D32;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(46, 125, 50, 0.2);
+    text-decoration: none;
+}
+
+.umkm-btn i, .btn-outline-success i {
+    font-size: 14px;
+}
+
 #umkmMap { 
     border-radius: 0 0 12px 12px; 
     height: 400px; 
@@ -174,7 +238,6 @@
     box-shadow: 0 4px 12px rgba(0,0,0,0.3);
 }
 
-/* Map Header - Hijau dengan teks putih seperti semula */
 .map-container .card-header {
     background: var(--color-primary);
     border-bottom: 1px solid var(--color-primary);
@@ -197,7 +260,6 @@
     font-size: 1.1em;
 }
 
-/* Button Styling */
 .btn-success {
     background-color: var(--color-primary);
     border-color: var(--color-primary);
@@ -210,7 +272,6 @@
     border-color: var(--color-primary-hover);
 }
 
-/* Pagination */
 .pagination {
     font-family: var(--font-body);
 }
@@ -224,7 +285,6 @@
     border-color: var(--color-primary);
 }
 
-/* Responsive adjustments */
 @media (max-width: 768px) {
     .gallery-title { 
         font-size: 2.2rem; 
@@ -238,7 +298,12 @@
         padding: 0;
     }
     
-    #umkmMap { height: 300px; } 
+    #umkmMap { height: 300px; }
+    
+    .umkm-btn, .btn-outline-success {
+        padding: 8px 14px;
+        font-size: 0.85rem;
+    }
 }
 
 @media (max-width: 576px) {
@@ -254,14 +319,22 @@
         padding: 15px;
     }
     
-    #umkmMap { height: 250px; } 
+    #umkmMap { height: 250px; }
+    
+    .umkm-btn, .btn-outline-success {
+        padding: 7px 12px;
+        font-size: 0.85rem;
+    }
+    
+    .umkm-btn i, .btn-outline-success i {
+        font-size: 13px;
+    }
 }
 </style>
 @endpush
 
 @section('content')
 <div class="container-main">
-    <!-- Judul Halaman - Sama seperti halaman jumlah penduduk -->
     <div class="text-start mb-4 mt-2 px-2 gallery-header">
         <h2 class="fw-semibold display-4 mb-2 gallery-title">
             UMKM DESA MANGGAlUNG
@@ -271,7 +344,6 @@
         </p>
     </div>
 
-    {{-- MAP - CARD DENGAN HEADER HIJAU SEPERTI SEMULA --}}
     <div class="card map-container">
         <div class="card-header d-flex justify-content-between align-items-center">
             <h5 class="mb-0 umkm-heading">
@@ -284,11 +356,10 @@
         </div>
     </div>
 
-    {{-- UMKM LIST --}}
     <div class="row">
         @forelse($belanjas as $umkm)
         <div class="col-12 col-sm-6 col-lg-4 mb-4">
-            <a href="{{ route('belanja.usershow', $umkm->id) }}" class="umkm-card">
+            <div class="umkm-card">
                 <div class="position-relative">
                     <img src="{{ $umkm->foto ? asset('storage/' . $umkm->foto) : asset('img/default-product.png') }}"
                          alt="{{ $umkm->judul }}" class="umkm-image">
@@ -330,8 +401,21 @@
                     @endif
 
                     <div class="price umkm-text">Rp {{ number_format($umkm->harga, 0, ',', '.') }}</div>
+                    
+                    <!-- Tombol Aksi -->
+                    <div class="d-grid gap-2 mt-auto">
+                        <a href="{{ route('belanja.usershow', $umkm->id) }}" class="umkm-btn" onclick="event.stopPropagation()">
+                            <i class="fas fa-eye me-2"></i>Lihat Detail
+                        </a>
+                        @if($umkm->wa)
+                        <a href="https://wa.me/62{{ ltrim($umkm->wa, '0') }}?text=Halo%20{{ urlencode($umkm->pemilik) }},%20saya%20tertarik%20dengan%20{{ urlencode($umkm->judul) }}."
+                           target="_blank" class="btn-outline-success" onclick="event.stopPropagation()">
+                           <i class="fab fa-whatsapp me-2"></i>Chat WhatsApp
+                        </a>
+                        @endif
+                    </div>
                 </div>
-            </a>
+            </div>
         </div>
         @empty
         <div class="col-12 text-center text-muted">
@@ -387,6 +471,15 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 
     umkmData.forEach(u => {
+        const whatsappLink = u.wa ? `https://wa.me/62${u.wa.replace(/^0/, '')}?text=Halo%20${encodeURIComponent(u.pemilik)},%20saya%20tertarik%20dengan%20${encodeURIComponent(u.title)}.` : '#';
+        const whatsappButton = u.wa ? 
+            `<a href="${whatsappLink}" target="_blank" style="background: white; color: #2E7D32; border: 2px solid #2E7D32; padding: 6px 12px; border-radius: 6px; text-decoration: none; font-size: 0.85rem; display: flex; align-items: center; justify-content: center; gap: 5px; transition: all 0.3s ease;">
+                <i class="fab fa-whatsapp"></i> Chat WhatsApp
+            </a>` : 
+            `<button style="background: #f8f9fa; color: #6c757d; border: 2px solid #dee2e6; padding: 6px 12px; border-radius: 6px; border: none; font-size: 0.85rem; display: flex; align-items: center; justify-content: center; gap: 5px; cursor: not-allowed;" disabled>
+                <i class="fab fa-whatsapp"></i> Chat WhatsApp
+            </button>`;
+        
         const popup = `
             <div style="min-width:280px; font-family: 'Open Sans', sans-serif; background: #fff; border-radius: 12px; overflow: hidden; box-shadow: 0 8px 20px rgba(0,0,0,0.06);">
                 <img src="${u.image}" style="width:100%;height:120px;object-fit:cover;margin-bottom:0;">
@@ -408,9 +501,12 @@ document.addEventListener('DOMContentLoaded', () => {
                         <small>Rp ${u.harga.toLocaleString('id-ID')}</small>
                     </div>
                     
-                    <a href="${u.url}" style="display:block; text-align:center; background-color: #2E7D32; color: white; padding: 0.5rem 1rem; border-radius: 8px; text-decoration: none; font-family: 'Open Sans', sans-serif; font-weight: 500; border: none; font-size: 0.9rem; line-height: 1.5; transition: all 0.3s ease;">
-                        <i class="fas fa-eye me-1"></i>Lihat Detail
-                    </a>
+                    <div style="display: grid; gap: 8px;">
+                        <a href="${u.url}" style="background: linear-gradient(135deg, #2E7D32, #4CAF50); color: white; padding: 8px 12px; border-radius: 8px; text-decoration: none; font-weight: 500; border: none; font-size: 0.9rem; display: flex; align-items: center; justify-content: center; gap: 8px;">
+                            <i class="fas fa-eye"></i> Lihat Detail
+                        </a>
+                        ${whatsappButton}
+                    </div>
                 </div>
             </div>`;
         L.marker([u.lat, u.lng], { icon: umkmIcon }).addTo(map).bindPopup(popup);

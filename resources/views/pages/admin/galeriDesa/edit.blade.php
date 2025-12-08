@@ -7,7 +7,7 @@
                 <h1>Edit Kegiatan</h1>
                 <div class="section-header-breadcrumb">
                     <div class="breadcrumb-item active"><a href="{{ route('dashboard') }}">Dashboard</a></div>
-                    <div class="breadcrumb-item active"><a href="{{ route('kalenderDesa.index') }}">Kalender Desa</a></div>
+                    <div class="breadcrumb-item active"><a href="{{ route('kalender.index') }}">Kalender Desa</a></div>
                     <div class="breadcrumb-item">Edit Kegiatan</div>
                 </div>
             </div>
@@ -20,7 +20,7 @@
                                 <h4>Form Edit Kegiatan</h4>
                             </div>
                             <div class="card-body">
-                                <form action="{{ route('kalenderDesa.update', $kalender->id) }}" method="POST">
+                                <form action="{{ route('kalender.update', $kalender->id) }}" method="POST">
                                     @csrf
                                     @method('PUT')
                                     

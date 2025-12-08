@@ -2467,7 +2467,6 @@ if (!isset($stats)) {
                          alt="{{ $umkm->judul }}"
                          class="uniform-card-img">
 
-                    {{-- Kategori & Rating sejajar --}}
                     <div class="badge-wrapper">
                         <div>
                             @if($umkm->kategori)

@@ -112,7 +112,7 @@
         width: 65px;
         height: 65px;
         object-fit: contain;
-        margin-bottom: 18px; /* Jarak antara icon dan teks */
+        margin-bottom: 18px;
     }
 
     .ppid-icon-card h5 {
@@ -147,6 +147,27 @@
         box-shadow: 0 4px 8px rgba(46, 125, 50, 0.2);
         color: #fff;
         text-decoration: none;
+    }
+
+    .btn-ajukan {
+        background: white;
+        color: #2E7D32;
+        border: 2px solid white;
+        padding: 10px 24px;
+        border-radius: 8px;
+        font-size: 0.9rem;
+        font-weight: 600;
+        text-decoration: none;
+        display: inline-block;
+        transition: all 0.3s ease;
+        font-family: 'Poppins', sans-serif;
+    }
+
+    .btn-ajukan:hover {
+        background: rgba(255, 255, 255, 0.9);
+        color: #2E7D32;
+        transform: translateY(-2px);
+        box-shadow: 0 6px 15px rgba(0,0,0,0.15);
     }
 
     .ppid-content {
@@ -195,7 +216,7 @@
         font-family: 'Open Sans', sans-serif;
         line-height: 1.6;
         font-size: 1rem;
-        padding-right: 200px; /* Ruang untuk tombol di kanan */
+        padding-right: 200px;
     }
 
     .informasi-bottom {
@@ -210,16 +231,16 @@
 
     .informasi-date {
         color: #888;
-        font-size: 0.95rem;
+        font-size: 0.9rem;
         font-family: 'Open Sans', sans-serif;
         display: flex;
         align-items: center;
-        gap: 8px;
+        gap: 6px;
     }
 
     .informasi-actions {
         display: flex;
-        gap: 10px;
+        gap: 8px;
         align-items: center;
     }
 
@@ -227,9 +248,9 @@
         background: #f8fafc;
         color: #2E7D32;
         border: 1px solid #2E7D32;
-        padding: 8px 16px;
+        padding: 6px 12px;
         border-radius: 6px;
-        font-size: 13px;
+        font-size: 0.85rem;
         cursor: pointer;
         font-weight: 500;
         transition: all 0.3s ease;
@@ -239,7 +260,7 @@
         display: inline-flex;
         align-items: center;
         justify-content: center;
-        gap: 6px;
+        gap: 4px;
         white-space: nowrap;
     }
 
@@ -248,7 +269,7 @@
         color: #fff;
         border-color: #2E7D32;
         text-decoration: none;
-        transform: translateY(-2px);
+        transform: translateY(-1px);
         box-shadow: 0 4px 8px rgba(46, 125, 50, 0.2);
     }
 
@@ -256,9 +277,9 @@
         background: linear-gradient(135deg, #2E7D32, #4CAF50);
         color: #fff;
         border: none;
-        padding: 8px 16px;
+        padding: 6px 12px;
         border-radius: 6px;
-        font-size: 13px;
+        font-size: 0.85rem;
         cursor: pointer;
         font-weight: 500;
         transition: all 0.3s ease;
@@ -268,25 +289,25 @@
         display: inline-flex;
         align-items: center;
         justify-content: center;
-        gap: 6px;
+        gap: 4px;
         white-space: nowrap;
     }
 
     .btn-download:hover {
         background: linear-gradient(135deg, #1B5E20, #388E3C);
-        transform: translateY(-2px);
+        transform: translateY(-1px);
         box-shadow: 0 4px 8px rgba(46, 125, 50, 0.2);
         color: #fff;
         text-decoration: none;
     }
 
     .btn-view i, .btn-download i {
-        font-size: 14px;
+        font-size: 12px;
     }
 
     .no-file {
         color: #888;
-        font-size: 0.9rem;
+        font-size: 0.85rem;
         font-style: italic;
     }
 
@@ -342,15 +363,15 @@
         background: white;
         border-radius: 14px;
         width: 90%;
-        max-width: 1000px;
-        max-height: 90vh;
+        max-width: 800px; 
+        max-height: 85vh;
         box-shadow: 0 20px 40px rgba(0,0,0,0.3);
         display: flex;
         flex-direction: column;
     }
 
     .custom-modal-header {
-        padding: 20px 25px;
+        padding: 18px 22px; 
         border-bottom: 1px solid #e5e7eb;
         display: flex;
         align-items: center;
@@ -363,7 +384,7 @@
     .custom-modal-title {
         color: #2E7D32;
         font-weight: 600;
-        font-size: 1.3rem;
+        font-size: 1.2rem; 
         font-family: 'Poppins', sans-serif;
         margin: 0;
         line-height: 1.3;
@@ -372,14 +393,14 @@
     .custom-close-btn {
         background: none;
         border: none;
-        font-size: 1.5rem;
+        font-size: 1.3rem; 
         color: #6b7280;
         cursor: pointer;
         padding: 5px;
         line-height: 1;
         transition: all 0.3s ease;
-        width: 35px;
-        height: 35px;
+        width: 32px; 
+        height: 32px; 
         display: flex;
         align-items: center;
         justify-content: center;
@@ -421,27 +442,29 @@
         align-items: center;
         justify-content: center;
         height: 100%;
-        padding: 40px;
+        padding: 30px; 
         text-align: center;
         background: #f8f9fa;
     }
 
     .file-not-supported i {
-        font-size: 3rem;
+        font-size: 2.5rem; 
         color: #6b7280;
-        margin-bottom: 15px;
+        margin-bottom: 12px; 
     }
 
     .file-not-supported h5 {
         color: #374151;
-        margin-bottom: 10px;
+        margin-bottom: 8px;
         font-family: 'Poppins', sans-serif;
+        font-size: 1.1rem; 
     }
 
     .file-not-supported p {
         color: #6b7280;
-        margin-bottom: 20px;
+        margin-bottom: 15px; 
         font-family: 'Open Sans', sans-serif;
+        font-size: 0.95rem; 
     }
 
     .loading-spinner {
@@ -450,21 +473,53 @@
         align-items: center;
         justify-content: center;
         height: 100%;
-        padding: 40px;
+        padding: 30px; 
         text-align: center;
         background: #f8f9fa;
     }
 
     .loading-spinner i {
-        font-size: 2rem;
+        font-size: 1.8rem; 
         color: #2E7D32;
-        margin-bottom: 15px;
+        margin-bottom: 12px; 
         animation: spin 1s linear infinite;
     }
 
     @keyframes spin {
         from { transform: rotate(0deg); }
         to { transform: rotate(360deg); }
+    }
+
+    .pengajuan-container {
+        margin-top: 25px;
+        padding: 22px;
+        background: linear-gradient(135deg, #2E7D32, #4CAF50);
+        border-radius: 14px;
+        text-align: center;
+        color: white;
+        box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+        max-width: 600px; 
+        margin-left: auto;
+        margin-right: auto;
+    }
+    
+    .pengajuan-title {
+        font-size: 1.3rem;
+        font-weight: 600;
+        margin-bottom: 8px;
+        font-family: 'Poppins', sans-serif;
+        color: white;
+    }
+    
+    .pengajuan-desc {
+        font-size: 0.9rem;
+        margin-bottom: 15px;
+        opacity: 0.9;
+        font-family: 'Open Sans', sans-serif;
+        max-width: 600px;
+        margin-left: auto;
+        margin-right: auto;
+        color: white;
     }
 
     @media (max-width: 992px) {
@@ -500,13 +555,28 @@
             position: static;
             flex-direction: column;
             align-items: flex-start;
-            gap: 15px;
+            gap: 12px;
             margin-top: 20px;
         }
         
         .informasi-actions {
             width: 100%;
             justify-content: flex-start;
+        }
+        
+        .pengajuan-container {
+            margin-top: 20px;
+            padding: 20px;
+            max-width: 95%;
+        }
+        
+        .pengajuan-title {
+            font-size: 1.2rem;
+        }
+        
+        .custom-modal-content {
+            max-width: 90%;
+            max-height: 80vh;
         }
     }
 
@@ -538,6 +608,47 @@
         
         .informasi-card {
             padding: 20px;
+        }
+        
+        .pengajuan-container {
+            padding: 18px;
+            margin-top: 18px;
+            max-width: 95%;
+        }
+        
+        .pengajuan-title {
+            font-size: 1.15rem;
+        }
+        
+        .pengajuan-desc {
+            font-size: 0.85rem;
+        }
+        
+        .btn-ajukan {
+            padding: 9px 20px;
+            font-size: 0.85rem;
+        }
+        
+        .custom-modal-content {
+            width: 95%;
+            max-width: 95%;
+            max-height: 75vh;
+        }
+        
+        .custom-modal-header {
+            padding: 15px 18px;
+        }
+        
+        .custom-modal-title {
+            font-size: 1.1rem;
+        }
+        
+        .file-not-supported {
+            padding: 25px;
+        }
+        
+        .file-not-supported i {
+            font-size: 2.2rem;
         }
     }
 
@@ -591,18 +702,79 @@
         }
 
         .informasi-date {
-            font-size: 0.9rem;
+            font-size: 0.85rem;
         }
 
         .btn-view, .btn-download {
-            padding: 7px 14px;
-            font-size: 12px;
+            padding: 5px 10px;
+            font-size: 0.8rem;
+        }
+        
+        .btn-view i, .btn-download i {
+            font-size: 11px;
         }
         
         .informasi-bottom {
             left: 18px;
             right: 18px;
             bottom: 18px;
+        }
+        
+        .pengajuan-container {
+            padding: 16px;
+            margin-top: 16px;
+            max-width: 100%;
+        }
+        
+        .pengajuan-title {
+            font-size: 1.05rem;
+            margin-bottom: 6px;
+        }
+        
+        .pengajuan-desc {
+            font-size: 0.8rem;
+            margin-bottom: 12px;
+        }
+        
+        .btn-ajukan {
+            padding: 8px 18px;
+            font-size: 0.8rem;
+        }
+        
+        .custom-modal-content {
+            width: 98%;
+            max-width: 98%;
+            max-height: 70vh;
+        }
+        
+        .custom-modal-header {
+            padding: 12px 15px;
+        }
+        
+        .custom-modal-title {
+            font-size: 1rem;
+        }
+        
+        .custom-close-btn {
+            width: 28px;
+            height: 28px;
+            font-size: 1.1rem;
+        }
+        
+        .file-not-supported {
+            padding: 20px;
+        }
+        
+        .file-not-supported i {
+            font-size: 1.8rem;
+        }
+        
+        .file-not-supported h5 {
+            font-size: 1rem;
+        }
+        
+        .file-not-supported p {
+            font-size: 0.85rem;
         }
     }
 </style>
@@ -612,7 +784,6 @@
 
 <div class="container-main">
     
-    <!-- Bagian atas PPID -->
     <div class="ppid-top">
         <div class="ppid-text">
             <h2>PPID</h2>
@@ -644,7 +815,6 @@
         </div>
     </div>
 
-    <!-- Informasi Publik Terbaru -->
     <h5 class="section-title">
         <i class="bi bi-info-circle"></i>
         Informasi Publik Terbaru
@@ -700,6 +870,18 @@
             @endif
         </div>
     @endif
+
+    <div class="pengajuan-container">
+        <h3 class="pengajuan-title">
+            Ingin mengajukan permohonan informasi?
+        </h3>
+        <p class="pengajuan-desc">
+            Ajukan permohonan informasi publik secara resmi melalui PPID Desa Manggalung
+        </p>
+        <a href="{{ route('userindex') }}" class="btn-ajukan">
+            Ajukan Permohonan Informasi
+        </a>
+    </div>
 </div>
 
 <div id="fileModal" class="custom-modal">
@@ -721,8 +903,8 @@
                     <i class="bi bi-file-earmark-x"></i>
                     <h5>Berkas Tidak Dapat Ditampilkan</h5>
                     <p>Format berkas ini tidak dapat ditampilkan dalam pratinjau.</p>
-                    <a href="#" id="directDownload" class="btn-primary">
-                        <i class="bi bi-download me-2"></i> Unduh Berkas
+                    <a href="#" id="directDownload" class="btn-primary" style="padding: 8px 16px; font-size: 0.9rem;">
+                        <i class="bi bi-download me-1"></i> Unduh Berkas
                     </a>
                 </div>
             </div>

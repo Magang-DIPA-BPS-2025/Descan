@@ -2,7 +2,7 @@
 
 @section('content')
 <div class="container py-5">
-    <h2 class="mb-4">Form Permohonan Informasi</h2>
+    <h2 class="mb-4" style="color: green;">Form Permohonan Informasi</h2>
 
     @if(session('success'))
         <div class="alert alert-success">{{ session('success') }}</div>
